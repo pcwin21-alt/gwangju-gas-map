@@ -533,7 +533,6 @@
     "matched_name": "대촌(상)주유소",
     "checked_at": "2026-12-03T06:39:03+09:00",
     "prices": {
-      "등유": 1600.0,
       "휘발유": 1809.0,
       "경유": 1799.0
     },
@@ -561,7 +560,6 @@
     "matched_name": "북성주유소",
     "checked_at": "2026-12-03T06:39:03+09:00",
     "prices": {
-      "등유": 1600.0,
       "휘발유": 1839.0,
       "경유": 1829.0
     },
@@ -610,11 +608,7 @@
     "uni_id": "A0019953",
     "matched_name": "서림주유소",
     "checked_at": "2026-12-03T06:39:03+09:00",
-    "prices": {
-      "휘발유": 1855.0,
-      "경유": 1830.0,
-      "등유": 1600.0
-    },
+    "prices": {},
     "price_evidence": {
       "휘발유": {
         "price": 1855.0,
@@ -1097,7 +1091,6 @@
     "matched_name": "우리셀프주유소",
     "checked_at": "2026-12-03T06:39:03+09:00",
     "prices": {
-      "고급휘발유": 2155.0,
       "휘발유": 1834.0,
       "경유": 1823.0
     },
@@ -1392,12 +1385,7 @@
     "uni_id": "A0020645",
     "matched_name": "(주)대창석유직영 지산주유소",
     "checked_at": "2026-12-03T06:39:03+09:00",
-    "prices": {
-      "고급휘발유": 2059.0,
-      "휘발유": 1795.0,
-      "경유": 1785.0,
-      "등유": 1600.0
-    },
+    "prices": {},
     "price_evidence": {
       "고급휘발유": {
         "price": 2059.0,
@@ -1484,8 +1472,7 @@
     "checked_at": "2026-12-03T06:39:03+09:00",
     "prices": {
       "휘발유": 1805.0,
-      "경유": 1809.0,
-      "등유": 1620.0
+      "경유": 1809.0
     },
     "price_evidence": {
       "휘발유": {
@@ -1565,7 +1552,7 @@
     "schema_version": 2,
     "uni_id": "A0019692",
     "matched_name": "드림에너지㈜",
-    "checked_at": "2026-12-04T10:08:06+09:00",
+    "checked_at": "2026-12-05T16:50:48+09:00",
     "prices": {
       "고급휘발유": 2295.0,
       "휘발유": 1799.0,
@@ -1574,18 +1561,18 @@
     "price_evidence": {
       "고급휘발유": {
         "price": 2295.0,
-        "source_date": "20261203",
-        "source_time": "232835"
+        "source_date": "20261205",
+        "source_time": "141244"
       },
       "휘발유": {
         "price": 1799.0,
-        "source_date": "20261204",
-        "source_time": "075943"
+        "source_date": "20261205",
+        "source_time": "145954"
       },
       "경유": {
         "price": 1792.0,
-        "source_date": "20261204",
-        "source_time": "074451"
+        "source_date": "20261205",
+        "source_time": "145159"
       }
     }
   },
@@ -1593,7 +1580,7 @@
     "schema_version": 2,
     "uni_id": "A0019443",
     "matched_name": "신성에너지송암공단주유소",
-    "checked_at": "2026-12-04T10:08:06+09:00",
+    "checked_at": "2026-12-05T16:50:48+09:00",
     "prices": {
       "휘발유": 1825.0,
       "경유": 1815.0
@@ -1601,13 +1588,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1825.0,
-        "source_date": "20261204",
-        "source_time": "075735"
+        "source_date": "20261205",
+        "source_time": "143921"
       },
       "경유": {
         "price": 1815.0,
-        "source_date": "20261204",
-        "source_time": "075711"
+        "source_date": "20261205",
+        "source_time": "131525"
       }
     }
   },
@@ -1615,10 +1602,8 @@
     "schema_version": 2,
     "uni_id": "A0019696",
     "matched_name": "반디가스 송암점",
-    "checked_at": "2026-12-04T10:08:06+09:00",
-    "prices": {
-      "LPG": 1171.0
-    },
+    "checked_at": "2026-12-05T16:50:48+09:00",
+    "prices": {},
     "price_evidence": {
       "LPG": {
         "price": 1171.0,
@@ -1631,7 +1616,7 @@
     "schema_version": 2,
     "uni_id": "A0019691",
     "matched_name": "송암B주유소",
-    "checked_at": "2026-12-03T06:39:03+09:00",
+    "checked_at": "2026-12-05T16:50:48+09:00",
     "prices": {
       "등유": 1560.0,
       "휘발유": 1795.0,
@@ -1640,18 +1625,18 @@
     "price_evidence": {
       "등유": {
         "price": 1560.0,
-        "source_date": "20261202",
-        "source_time": "212709"
+        "source_date": "20261205",
+        "source_time": "125227"
       },
       "휘발유": {
         "price": 1795.0,
-        "source_date": "20261202",
-        "source_time": "223824"
+        "source_date": "20261205",
+        "source_time": "145727"
       },
       "경유": {
         "price": 1795.0,
-        "source_date": "20261202",
-        "source_time": "224203"
+        "source_date": "20261205",
+        "source_time": "145608"
       }
     }
   },
@@ -1659,7 +1644,7 @@
     "schema_version": 2,
     "uni_id": "A0020202",
     "matched_name": "송암A주유소",
-    "checked_at": "2026-12-03T06:39:03+09:00",
+    "checked_at": "2026-12-05T16:50:48+09:00",
     "prices": {
       "휘발유": 1795.0,
       "경유": 1795.0
@@ -1667,13 +1652,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1795.0,
-        "source_date": "20261202",
-        "source_time": "224409"
+        "source_date": "20261205",
+        "source_time": "145719"
       },
       "경유": {
         "price": 1795.0,
-        "source_date": "20261202",
-        "source_time": "223426"
+        "source_date": "20261205",
+        "source_time": "145342"
       }
     }
   },
@@ -1737,7 +1722,7 @@
     "schema_version": 2,
     "uni_id": "A0020641",
     "matched_name": "(주)대창석유직영 운암주유소",
-    "checked_at": "2026-12-04T10:08:06+09:00",
+    "checked_at": "2026-12-05T16:50:48+09:00",
     "prices": {
       "휘발유": 1809.0,
       "경유": 1789.0,
@@ -1765,7 +1750,7 @@
     "schema_version": 2,
     "uni_id": "A0019905",
     "matched_name": "미래LPG충전소",
-    "checked_at": "2026-12-04T10:08:06+09:00",
+    "checked_at": "2026-12-05T16:50:48+09:00",
     "prices": {
       "LPG": 1171.0
     },
@@ -1860,10 +1845,7 @@
     "uni_id": "A0020665",
     "matched_name": "(주)대창석유직영 동명주유소",
     "checked_at": "2026-12-03T06:39:03+09:00",
-    "prices": {
-      "휘발유": 1799.0,
-      "경유": 1785.0
-    },
+    "prices": {},
     "price_evidence": {
       "휘발유": {
         "price": 1799.0,
