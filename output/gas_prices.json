@@ -1330,11 +1330,7 @@
     "uni_id": "A0019652",
     "matched_name": "서양새마을금고주유소",
     "checked_at": "2026-12-04T10:08:06+09:00",
-    "prices": {
-      "휘발유": 1809.0,
-      "경유": 1795.0,
-      "고급휘발유": 2285.0
-    },
+    "prices": {},
     "price_evidence": {
       "휘발유": {
         "price": 1809.0,
@@ -1407,7 +1403,7 @@
     "schema_version": 2,
     "uni_id": "A0019696",
     "matched_name": "반디가스 송암점",
-    "checked_at": "2026-12-07T17:18:26+09:00",
+    "checked_at": "2026-12-08T19:57:19+09:00",
     "prices": {},
     "price_evidence": {
       "LPG": {
@@ -1421,7 +1417,7 @@
     "schema_version": 2,
     "uni_id": "A0019691",
     "matched_name": "송암B주유소",
-    "checked_at": "2026-12-07T17:18:26+09:00",
+    "checked_at": "2026-12-08T19:57:19+09:00",
     "prices": {
       "등유": 1560.0,
       "휘발유": 1795.0,
@@ -1430,18 +1426,18 @@
     "price_evidence": {
       "등유": {
         "price": 1560.0,
-        "source_date": "20261207",
-        "source_time": "111441"
+        "source_date": "20261208",
+        "source_time": "171638"
       },
       "휘발유": {
         "price": 1795.0,
-        "source_date": "20261207",
-        "source_time": "145841"
+        "source_date": "20261208",
+        "source_time": "175933"
       },
       "경유": {
         "price": 1795.0,
-        "source_date": "20261207",
-        "source_time": "145950"
+        "source_date": "20261208",
+        "source_time": "175157"
       }
     }
   },
@@ -1449,7 +1445,7 @@
     "schema_version": 2,
     "uni_id": "A0020202",
     "matched_name": "송암A주유소",
-    "checked_at": "2026-12-07T17:18:26+09:00",
+    "checked_at": "2026-12-08T19:57:19+09:00",
     "prices": {
       "휘발유": 1795.0,
       "경유": 1795.0
@@ -1457,13 +1453,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1795.0,
-        "source_date": "20261207",
-        "source_time": "145753"
+        "source_date": "20261208",
+        "source_time": "175916"
       },
       "경유": {
         "price": 1795.0,
-        "source_date": "20261207",
-        "source_time": "145658"
+        "source_date": "20261208",
+        "source_time": "175925"
       }
     }
   },
@@ -1471,7 +1467,7 @@
     "schema_version": 2,
     "uni_id": "A0019634",
     "matched_name": "(주)온누리주유소",
-    "checked_at": "2026-12-07T17:18:26+09:00",
+    "checked_at": "2026-12-08T19:57:19+09:00",
     "prices": {
       "휘발유": 1827.0,
       "고급휘발유": 2295.0,
@@ -1480,18 +1476,18 @@
     "price_evidence": {
       "휘발유": {
         "price": 1827.0,
-        "source_date": "20261207",
-        "source_time": "145816"
+        "source_date": "20261208",
+        "source_time": "175826"
       },
       "고급휘발유": {
         "price": 2295.0,
-        "source_date": "20261207",
-        "source_time": "121139"
+        "source_date": "20261208",
+        "source_time": "120424"
       },
       "경유": {
         "price": 1807.0,
-        "source_date": "20261207",
-        "source_time": "145109"
+        "source_date": "20261208",
+        "source_time": "175734"
       }
     }
   },
@@ -1499,12 +1495,8 @@
     "schema_version": 2,
     "uni_id": "A0019507",
     "matched_name": "㈜대창석유직영 월드컵주유소",
-    "checked_at": "2026-12-07T17:18:26+09:00",
-    "prices": {
-      "휘발유": 1829.0,
-      "경유": 1799.0,
-      "고급휘발유": 2295.0
-    },
+    "checked_at": "2026-12-08T19:57:19+09:00",
+    "prices": {},
     "price_evidence": {
       "휘발유": {
         "price": 1829.0,
@@ -1527,23 +1519,27 @@
     "schema_version": 2,
     "uni_id": "A0020641",
     "matched_name": "(주)대창석유직영 운암주유소",
-    "checked_at": "2026-12-07T17:18:26+09:00",
-    "prices": {},
+    "checked_at": "2026-12-08T19:57:19+09:00",
+    "prices": {
+      "휘발유": 1809.0,
+      "경유": 1789.0,
+      "고급휘발유": 2049.0
+    },
     "price_evidence": {
       "휘발유": {
         "price": 1809.0,
-        "source_date": "20261203",
-        "source_time": "110059"
+        "source_date": "20261208",
+        "source_time": "110525"
       },
       "경유": {
         "price": 1789.0,
-        "source_date": "20261203",
-        "source_time": "110106"
+        "source_date": "20261208",
+        "source_time": "110525"
       },
       "고급휘발유": {
-        "price": 2099.0,
-        "source_date": "20261203",
-        "source_time": "110112"
+        "price": 2049.0,
+        "source_date": "20261208",
+        "source_time": "110525"
       }
     }
   },
@@ -1565,27 +1561,27 @@
     "schema_version": 2,
     "uni_id": "A0020084",
     "matched_name": "㈜에코주유소",
-    "checked_at": "2026-12-04T10:08:06+09:00",
+    "checked_at": "2026-12-08T19:57:19+09:00",
     "prices": {
-      "고급휘발유": 2389.0,
+      "고급휘발유": 2178.0,
       "휘발유": 1839.0,
       "경유": 1788.0
     },
     "price_evidence": {
       "고급휘발유": {
-        "price": 2389.0,
-        "source_date": "20261204",
-        "source_time": "073240"
+        "price": 2178.0,
+        "source_date": "20261208",
+        "source_time": "173616"
       },
       "휘발유": {
         "price": 1839.0,
-        "source_date": "20261204",
-        "source_time": "075709"
+        "source_date": "20261208",
+        "source_time": "175859"
       },
       "경유": {
         "price": 1788.0,
-        "source_date": "20261204",
-        "source_time": "075531"
+        "source_date": "20261208",
+        "source_time": "175345"
       }
     }
   },
@@ -1593,7 +1589,7 @@
     "schema_version": 2,
     "uni_id": "A0019882",
     "matched_name": "전대주유소",
-    "checked_at": "2026-12-07T17:18:26+09:00",
+    "checked_at": "2026-12-08T19:57:19+09:00",
     "prices": {
       "휘발유": 1839.0,
       "고급휘발유": 2189.0,
@@ -1602,18 +1598,18 @@
     "price_evidence": {
       "휘발유": {
         "price": 1839.0,
-        "source_date": "20261207",
-        "source_time": "145947"
+        "source_date": "20261208",
+        "source_time": "175732"
       },
       "고급휘발유": {
         "price": 2189.0,
-        "source_date": "20261207",
-        "source_time": "143641"
+        "source_date": "20261208",
+        "source_time": "174057"
       },
       "경유": {
         "price": 1788.0,
-        "source_date": "20261207",
-        "source_time": "145610"
+        "source_date": "20261208",
+        "source_time": "175611"
       }
     }
   },
@@ -1621,7 +1617,7 @@
     "schema_version": 2,
     "uni_id": "A0019843",
     "matched_name": "용전주유소",
-    "checked_at": "2026-12-07T17:18:26+09:00",
+    "checked_at": "2026-12-08T19:57:19+09:00",
     "prices": {
       "휘발유": 1868.0,
       "경유": 1858.0
@@ -1629,13 +1625,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1868.0,
-        "source_date": "20261207",
-        "source_time": "135714"
+        "source_date": "20261208",
+        "source_time": "175606"
       },
       "경유": {
         "price": 1858.0,
-        "source_date": "20261207",
-        "source_time": "141638"
+        "source_date": "20261208",
+        "source_time": "173243"
       }
     }
   },
