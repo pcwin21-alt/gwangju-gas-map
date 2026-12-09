@@ -1354,11 +1354,7 @@
     "uni_id": "A0019692",
     "matched_name": "드림에너지㈜",
     "checked_at": "2026-12-05T16:50:48+09:00",
-    "prices": {
-      "고급휘발유": 2295.0,
-      "휘발유": 1799.0,
-      "경유": 1792.0
-    },
+    "prices": {},
     "price_evidence": {
       "고급휘발유": {
         "price": 2295.0,
@@ -1417,7 +1413,7 @@
     "schema_version": 2,
     "uni_id": "A0019691",
     "matched_name": "송암B주유소",
-    "checked_at": "2026-12-08T19:57:19+09:00",
+    "checked_at": "2026-12-09T20:28:33+09:00",
     "prices": {
       "등유": 1560.0,
       "휘발유": 1795.0,
@@ -1426,18 +1422,18 @@
     "price_evidence": {
       "등유": {
         "price": 1560.0,
-        "source_date": "20261208",
-        "source_time": "171638"
+        "source_date": "20261209",
+        "source_time": "163253"
       },
       "휘발유": {
         "price": 1795.0,
-        "source_date": "20261208",
-        "source_time": "175933"
+        "source_date": "20261209",
+        "source_time": "175910"
       },
       "경유": {
         "price": 1795.0,
-        "source_date": "20261208",
-        "source_time": "175157"
+        "source_date": "20261209",
+        "source_time": "175629"
       }
     }
   },
@@ -1495,7 +1491,7 @@
     "schema_version": 2,
     "uni_id": "A0019507",
     "matched_name": "㈜대창석유직영 월드컵주유소",
-    "checked_at": "2026-12-08T19:57:19+09:00",
+    "checked_at": "2026-12-09T20:28:33+09:00",
     "prices": {},
     "price_evidence": {
       "휘발유": {
@@ -1519,7 +1515,7 @@
     "schema_version": 2,
     "uni_id": "A0020641",
     "matched_name": "(주)대창석유직영 운암주유소",
-    "checked_at": "2026-12-08T19:57:19+09:00",
+    "checked_at": "2026-12-09T20:28:33+09:00",
     "prices": {
       "휘발유": 1809.0,
       "경유": 1789.0,
@@ -1763,7 +1759,6 @@
     "matched_name": "광남주유소",
     "checked_at": "2026-12-07T17:18:26+09:00",
     "prices": {
-      "등유": 1600.0,
       "휘발유": 1879.0,
       "경유": 1869.0
     },
