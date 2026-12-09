@@ -65,3 +65,20 @@ test('a timestamp cannot disagree with its Korean date or use an unannounced tim
   const live=structuredClone(require('../assets/onnuri-policy-data.js'));mutate(live.notices[0]);assert.equal(core.validate(live),false);
  }
 });
+
+test('December special sale keeps its separate cap and Korean clock without refreshing all policies',()=>{
+ const live=require('../assets/onnuri-policy-data.js');
+ const notice=live.notices.find(n=>n.id==='year-end-special-2026');
+ assert.equal(notice.purchaseLimitKRW,1000000);assert.equal(notice.rate,10);
+ assert.equal(notice.affects,undefined);assert.equal(live.digitalBase.rate,7);
+ assert.equal(live.checkedAt,'2026-11-11');
+ assert.equal(live.sources.find(s=>s.id===notice.sourceId).checkedAt,'2026-12-09');
+ for(const [at,expected] of [['2026-12-09T15:29:59Z','upcoming'],['2026-12-09T15:30:00Z','active'],['2026-12-31T14:29:59Z','active'],['2026-12-31T14:30:00Z','ended']]){
+   const now=new Date(at);assert.equal(core.noticeState(notice,core.koreanDay(now),now).kind,expected);
+ }
+ const view=core.snapshot(live,new Date('2026-12-10T01:00:00Z'));
+ assert.equal(view.fresh,false);assert.equal(view.rate,null);assert.equal(view.promotion,null);
+ assert.equal(view.notices.find(n=>n.id===notice.id).state.kind,'active');
+ assert.equal(view.notices.find(n=>n.id==='kgf-2026').state.kind,'ended');
+ assert.equal(view.notices.find(n=>n.id==='reform-2027').state.kind,'planned');
+});
