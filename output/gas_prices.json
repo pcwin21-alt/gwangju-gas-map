@@ -1550,7 +1550,7 @@
     "schema_version": 2,
     "uni_id": "A0019905",
     "matched_name": "미래LPG충전소",
-    "checked_at": "2026-12-16T04:34:10+09:00",
+    "checked_at": "2026-12-16T20:45:22+09:00",
     "prices": {},
     "price_evidence": {
       "LPG": {
@@ -1564,7 +1564,7 @@
     "schema_version": 2,
     "uni_id": "A0020084",
     "matched_name": "㈜에코주유소",
-    "checked_at": "2026-12-16T04:34:10+09:00",
+    "checked_at": "2026-12-16T20:45:22+09:00",
     "prices": {
       "고급휘발유": 2178.0,
       "휘발유": 1799.0,
@@ -1573,18 +1573,18 @@
     "price_evidence": {
       "고급휘발유": {
         "price": 2178.0,
-        "source_date": "20261215",
-        "source_time": "195217"
+        "source_date": "20261216",
+        "source_time": "165641"
       },
       "휘발유": {
         "price": 1799.0,
         "source_date": "20261216",
-        "source_time": "005601"
+        "source_time": "175508"
       },
       "경유": {
         "price": 1788.0,
         "source_date": "20261216",
-        "source_time": "001216"
+        "source_time": "175906"
       }
     }
   },
@@ -1592,7 +1592,7 @@
     "schema_version": 2,
     "uni_id": "A0019882",
     "matched_name": "전대주유소",
-    "checked_at": "2026-12-16T04:34:10+09:00",
+    "checked_at": "2026-12-16T20:45:22+09:00",
     "prices": {
       "휘발유": 1789.0,
       "고급휘발유": 2089.0,
@@ -1602,17 +1602,17 @@
       "휘발유": {
         "price": 1789.0,
         "source_date": "20261216",
-        "source_time": "000348"
+        "source_time": "173702"
       },
       "고급휘발유": {
         "price": 2089.0,
         "source_date": "20261216",
-        "source_time": "000122"
+        "source_time": "163856"
       },
       "경유": {
         "price": 1778.0,
-        "source_date": "20261215",
-        "source_time": "213313"
+        "source_date": "20261216",
+        "source_time": "174410"
       }
     }
   },
@@ -1620,21 +1620,21 @@
     "schema_version": 2,
     "uni_id": "A0019843",
     "matched_name": "용전주유소",
-    "checked_at": "2026-12-16T04:34:10+09:00",
+    "checked_at": "2026-12-16T20:45:22+09:00",
     "prices": {
-      "휘발유": 1868.0,
-      "경유": 1858.0
+      "휘발유": 1828.0,
+      "경유": 1828.0
     },
     "price_evidence": {
       "휘발유": {
-        "price": 1868.0,
-        "source_date": "20261215",
-        "source_time": "212235"
+        "price": 1828.0,
+        "source_date": "20261216",
+        "source_time": "174714"
       },
       "경유": {
-        "price": 1858.0,
-        "source_date": "20261215",
-        "source_time": "203200"
+        "price": 1828.0,
+        "source_date": "20261216",
+        "source_time": "175111"
       }
     }
   },
@@ -1642,7 +1642,7 @@
     "schema_version": 2,
     "uni_id": "A0020665",
     "matched_name": "(주)대창석유직영 동명주유소",
-    "checked_at": "2026-12-16T04:34:10+09:00",
+    "checked_at": "2026-12-16T20:45:22+09:00",
     "prices": {},
     "price_evidence": {
       "휘발유": {
