@@ -1535,7 +1535,7 @@
     "schema_version": 2,
     "uni_id": "A0019905",
     "matched_name": "미래LPG충전소",
-    "checked_at": "2026-12-23T15:04:28+09:00",
+    "checked_at": "2026-12-24T15:09:53+09:00",
     "prices": {},
     "price_evidence": {
       "LPG": {
@@ -1605,7 +1605,7 @@
     "schema_version": 2,
     "uni_id": "A0019843",
     "matched_name": "용전주유소",
-    "checked_at": "2026-12-23T15:04:28+09:00",
+    "checked_at": "2026-12-24T15:09:53+09:00",
     "prices": {
       "휘발유": 1828.0,
       "경유": 1828.0
@@ -1613,13 +1613,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1828.0,
-        "source_date": "20261223",
-        "source_time": "072923"
+        "source_date": "20261224",
+        "source_time": "102007"
       },
       "경유": {
         "price": 1828.0,
         "source_date": "20261223",
-        "source_time": "103049"
+        "source_time": "234144"
       }
     }
   },
@@ -1627,7 +1627,7 @@
     "schema_version": 2,
     "uni_id": "A0020665",
     "matched_name": "(주)대창석유직영 동명주유소",
-    "checked_at": "2026-12-22T15:45:57+09:00",
+    "checked_at": "2026-12-24T15:09:53+09:00",
     "prices": {
       "휘발유": 1749.0,
       "경유": 1730.0
@@ -1649,7 +1649,7 @@
     "schema_version": 2,
     "uni_id": "A0020545",
     "matched_name": "(주)아프리카주유소",
-    "checked_at": "2026-12-22T15:45:57+09:00",
+    "checked_at": "2026-12-24T15:09:53+09:00",
     "prices": {
       "휘발유": 1775.0,
       "경유": 1775.0
@@ -1657,13 +1657,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1775.0,
-        "source_date": "20261222",
-        "source_time": "100438"
+        "source_date": "20261224",
+        "source_time": "104501"
       },
       "경유": {
         "price": 1775.0,
-        "source_date": "20261222",
-        "source_time": "095224"
+        "source_date": "20261224",
+        "source_time": "095454"
       }
     }
   },
@@ -1747,7 +1747,6 @@
     "matched_name": "광남주유소",
     "checked_at": "2026-12-21T14:43:53+09:00",
     "prices": {
-      "등유": 1600.0,
       "휘발유": 1829.0,
       "경유": 1819.0
     },
