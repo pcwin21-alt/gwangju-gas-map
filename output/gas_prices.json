@@ -1550,7 +1550,7 @@
     "schema_version": 2,
     "uni_id": "A0020084",
     "matched_name": "㈜에코주유소",
-    "checked_at": "2026-12-25T15:05:13+09:00",
+    "checked_at": "2026-12-26T14:56:42+09:00",
     "prices": {
       "고급휘발유": 2089.0,
       "휘발유": 1775.0,
@@ -1559,18 +1559,18 @@
     "price_evidence": {
       "고급휘발유": {
         "price": 2089.0,
-        "source_date": "20261225",
-        "source_time": "094501"
+        "source_date": "20261226",
+        "source_time": "081415"
       },
       "휘발유": {
         "price": 1775.0,
-        "source_date": "20261225",
-        "source_time": "105657"
+        "source_date": "20261226",
+        "source_time": "105415"
       },
       "경유": {
         "price": 1765.0,
-        "source_date": "20261225",
-        "source_time": "105824"
+        "source_date": "20261226",
+        "source_time": "104943"
       }
     }
   },
@@ -1578,7 +1578,7 @@
     "schema_version": 2,
     "uni_id": "A0019882",
     "matched_name": "전대주유소",
-    "checked_at": "2026-12-23T15:04:28+09:00",
+    "checked_at": "2026-12-26T14:56:42+09:00",
     "prices": {
       "휘발유": 1775.0,
       "고급휘발유": 2089.0,
@@ -1587,18 +1587,18 @@
     "price_evidence": {
       "휘발유": {
         "price": 1775.0,
-        "source_date": "20261223",
-        "source_time": "105012"
+        "source_date": "20261226",
+        "source_time": "103934"
       },
       "고급휘발유": {
         "price": 2089.0,
-        "source_date": "20261223",
-        "source_time": "102244"
+        "source_date": "20261225",
+        "source_time": "231246"
       },
       "경유": {
         "price": 1765.0,
-        "source_date": "20261223",
-        "source_time": "104245"
+        "source_date": "20261226",
+        "source_time": "105157"
       }
     }
   },
@@ -1720,10 +1720,7 @@
     "uni_id": "A0021126",
     "matched_name": "남평주유소",
     "checked_at": "2026-12-22T15:45:57+09:00",
-    "prices": {
-      "경유": 1859.0,
-      "휘발유": 1869.0
-    },
+    "prices": {},
     "price_evidence": {
       "경유": {
         "price": 1859.0,
