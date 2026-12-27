@@ -82,3 +82,14 @@ test('December special sale keeps its separate cap and Korean clock without refr
  assert.equal(view.notices.find(n=>n.id==='kgf-2026').state.kind,'ended');
  assert.equal(view.notices.find(n=>n.id==='reform-2027').state.kind,'planned');
 });
+
+test('January follow-up remains a dated announcement without an invented daily activation',()=>{
+ const live=require('../assets/onnuri-policy-data.js');
+ const n=live.notices.find(n=>n.id==='reform-january-2027');
+ assert.equal(n.plannedMonth,'2027-01');assert.equal(n.startsOn,null);
+ assert.equal(live.checkedAt,'2026-11-11');assert.equal(live.digitalBase.rate,7);
+ for(const at of ['2026-12-27T05:56:38Z','2027-01-01T00:00:00Z']){
+  const v=core.snapshot(live,new Date(at));assert.equal(v.notices.find(x=>x.id===n.id).state.kind,'planned');assert.equal(v.rate,null);
+ }
+ assert.equal(live.sources.find(s=>s.id===n.sourceId).checkedAt,'2026-12-27');
+});
