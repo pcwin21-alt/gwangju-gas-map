@@ -117,3 +117,5 @@
 출처: https://m.korea.kr/briefing/pressReleaseView.do?newsId=156795301 · PDF https://www.korea.kr/common/download.do?fileId=198618038&tblKey=GMN (SHA256 79450d639d3a0a7793ff213e3e26fe157456842f75108a721a33162578b6c0c7). PDF 전체 텍스트·원본은 격리worktree output/policy-20261227에 보존했다. 첫 텍스트 출력은 cp949 오류였으나 UTF8 저장본을 읽어 본문/Q&A를 확인했다.
 
 격리worktree에서 JSON/내장 대체자료 생성, 일 단위 자동 활성화 방지 회귀검사 추가. Node11+Python정책3+플랫폼8=22개 통과, 사이트 생성 통과. 가맹점·확인일·수집기·대기열·토스 콘솔 변경 없음. 배포/공개JSON/팝업 결과는 후속 기록한다.
+
+12월27일 배포 결과: main b7afeb9, Pages https://github.com/pcwin21-alt/gwangju-gas-map/actions/runs/52065915315 성공. 공개JSON 초기 캐시 응답4건 이후 버전 질의로HTTP200·공지5건·새 예정 월2027-01·startsOn=null·전체checkedAt11월11일을 확인했다. CUA 도우미는 이전된 기본 경로 오류로 시작 실패, 별도 격리 Python Playwright 의존성을 output에 준비해 설치된Edge의 새 headless 컨텍스트로 공개390px 팝업을 열었다. 새 공지/지류 주의 문구/대화상자 표시 모두 확인하고 스크린샷·본문을 output/policy-20261227에 보존했다. 사용자 브라우저 세션·자격증명은 읽지 않았다. 실제 휴대전화·토스 출시본 검수는 아니다. 지류50만원의 적용일·기존10만원 공지와의 관계 및1월 정확한 시작일은 보류한다.
