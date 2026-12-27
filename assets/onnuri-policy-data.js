@@ -34,33 +34,35 @@
     {
       "id": "paper-monthly-limit-2026",
       "kind": "confirmed",
-      "title": "지류 할인구매 한도 월 10만원",
+      "title": "지류 구매한도 · 최신 기준 재확인 필요",
       "publishedAt": "2026-10-07",
       "startsOn": "2026-10-08",
       "startsAt": "2026-10-08T09:00:00+09:00",
       "endsOn": null,
-      "summary": "10월 8일 09:00부터 1인당 지류 온누리상품권의 월 할인구매 한도가 50만원에서 10만원으로 낮아졌습니다.",
+      "summary": "10월 8일 한도 하향 공지 이력입니다. 12월 후속 자료의 한도 표기와 달라 현재 적용 한도는 공식 판매처에서 확인하세요.",
       "details": [
         "지류 상품권의 1인 월 할인구매 한도에 대한 안내입니다.",
-        "디지털 상품권의 할인율·구매 한도와 구분합니다."
+        "디지털 상품권의 할인율·구매 한도와 구분합니다.",
+        "12월 후속 Q&A는 월 50만원을 표기하지만 변경 적용일이 없어 기존 월 10만원 공지와의 관계를 확인 중입니다."
       ],
       "sourceId": "paper-limit-2026"
     },
     {
       "id": "reform-2027",
       "kind": "planned",
-      "title": "사용처에 따른 할인·환급 개편안",
+      "title": "10월 개편안 이력 · 12월 후속 발표 참고",
       "publishedAt": "2026-10-01",
       "startsOn": null,
       "endsOn": null,
       "plannedYear": 2027,
-      "summary": "구매할인 5%에 사용처별 소비환급을 더하는 방안입니다. 개별 주유소의 적용 여부는 별도 확인이 필요합니다.",
+      "summary": "10월 1일 발표 당시의 추진안입니다. 사용처별 환급과 시행 월은 아래 12월 후속 발표를 확인하세요.",
       "details": [
         "전통시장: 구매할인 5% + 소비환급 5% = 총 10%",
         "지방 골목상권: 구매할인 5% + 소비환급 3% = 총 8%",
         "수도권 골목상권: 구매할인 5%, 추가 소비환급 0%"
       ],
-      "sourceId": "reform-2026"
+      "sourceId": "reform-2026",
+      "supersededBy": "reform-january-2027"
     },
     {
       "id": "year-end-special-2026",
@@ -85,6 +87,26 @@
         "새 공지와 공식 PDF 확인일은 12월 9일입니다. 전체 정책 확인일과 구분하며, 2027년 차등환급안의 시행일을 확정하는 공지가 아닙니다."
       ],
       "sourceId": "year-end-release-2026"
+    },
+    {
+      "id": "reform-january-2027",
+      "kind": "planned",
+      "title": "2027년 1월 디지털 할인·차등환급 예정",
+      "publishedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
+      "startsOn": null,
+      "endsOn": null,
+      "plannedYear": 2027,
+      "plannedMonth": "2027-01",
+      "summary": "구매할인 5%와 사용처별 추가 환급을 2027년 1월부터 적용한다는 발표입니다. 정확한 시작일·운영 조건은 추가 확인이 필요합니다.",
+      "details": [
+        "전통시장 환급 5%, 비수도권 골목상권 3%, 수도권 골목상권 2%를 발표했습니다. 구매할인과 결제 후 환급은 별도입니다.",
+        "설·추석 전통시장 환급 10%는 행사 기간·세부 기준을 추후 안내합니다. 예산에 따라 환급률이 조정될 수 있습니다.",
+        "2026년까지 구매·충전한 잔액, 행사 지급분, 기업 구매 선물, 환급금 재사용, 온라인 전통시장관 결제는 환급 대상에서 제외한다고 Q&A에 안내합니다.",
+        "대상 결제의 환급금은 별도 신청 없이 결제 직후 디지털 상품권으로 지급하며, 결제 취소 시 회수합니다. 지류 결제에는 적용하지 않습니다.",
+        "개별 주유소의 상권 구분과 적용 여부는 공식 안내에서 확인하세요. 현재 시행 중으로 표시하거나 1월 1일을 시작일로 확정하지 않습니다."
+      ],
+      "sourceId": "reform-followup-2026"
     }
   ],
   "sources": [
@@ -122,6 +144,14 @@
       "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792846",
       "documentUrl": "https://www.korea.kr/common/download.do?fileId=198605933&tblKey=GMN",
       "checkedAt": "2026-12-09"
+    },
+    {
+      "id": "reform-followup-2026",
+      "publisher": "중소벤처기업부 · 대한민국 정책브리핑",
+      "title": "2027년 온누리 소비혜택 후속 발표 · 게시 2026.12.24 (첨부 보도시점 12.23 12:00)",
+      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156795301",
+      "documentUrl": "https://www.korea.kr/common/download.do?fileId=198618038&tblKey=GMN",
+      "checkedAt": "2026-12-27"
     }
   ],
   "registration": {
