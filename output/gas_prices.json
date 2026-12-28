@@ -5,9 +5,7 @@
     "matched_name": "해피주유소",
     "checked_at": "2026-12-25T15:05:13+09:00",
     "prices": {
-      "휘발유": 1799.0,
-      "경유": 1767.0,
-      "등유": 1500.0
+      "경유": 1767.0
     },
     "price_evidence": {
       "휘발유": {
@@ -33,7 +31,6 @@
     "matched_name": "SK시민주유소",
     "checked_at": "2026-12-25T15:05:13+09:00",
     "prices": {
-      "등유": 1550.0,
       "휘발유": 1769.0,
       "경유": 1769.0
     },
@@ -1578,7 +1575,7 @@
     "schema_version": 2,
     "uni_id": "A0019882",
     "matched_name": "전대주유소",
-    "checked_at": "2026-12-27T14:49:22+09:00",
+    "checked_at": "2026-12-28T15:41:26+09:00",
     "prices": {
       "휘발유": 1775.0,
       "고급휘발유": 2089.0,
@@ -1587,18 +1584,18 @@
     "price_evidence": {
       "휘발유": {
         "price": 1775.0,
-        "source_date": "20261227",
-        "source_time": "104844"
+        "source_date": "20261228",
+        "source_time": "105627"
       },
       "고급휘발유": {
         "price": 2089.0,
-        "source_date": "20261226",
-        "source_time": "224929"
+        "source_date": "20261228",
+        "source_time": "105300"
       },
       "경유": {
         "price": 1765.0,
-        "source_date": "20261227",
-        "source_time": "105905"
+        "source_date": "20261228",
+        "source_time": "105912"
       }
     }
   },
@@ -1606,7 +1603,7 @@
     "schema_version": 2,
     "uni_id": "A0019843",
     "matched_name": "용전주유소",
-    "checked_at": "2026-12-27T14:49:22+09:00",
+    "checked_at": "2026-12-28T15:41:26+09:00",
     "prices": {
       "휘발유": 1828.0,
       "경유": 1828.0
@@ -1614,13 +1611,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1828.0,
-        "source_date": "20261227",
-        "source_time": "092526"
+        "source_date": "20261228",
+        "source_time": "090134"
       },
       "경유": {
         "price": 1828.0,
-        "source_date": "20261227",
-        "source_time": "105144"
+        "source_date": "20261228",
+        "source_time": "104458"
       }
     }
   },
@@ -1628,7 +1625,7 @@
     "schema_version": 2,
     "uni_id": "A0020665",
     "matched_name": "(주)대창석유직영 동명주유소",
-    "checked_at": "2026-12-27T14:49:22+09:00",
+    "checked_at": "2026-12-28T15:41:26+09:00",
     "prices": {
       "휘발유": 1749.0,
       "경유": 1730.0
