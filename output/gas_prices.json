@@ -1616,7 +1616,7 @@
     "schema_version": 2,
     "uni_id": "A0019843",
     "matched_name": "용전주유소",
-    "checked_at": "2026-12-30T15:34:08+09:00",
+    "checked_at": "2026-12-31T15:27:06+09:00",
     "prices": {
       "휘발유": 1798.0,
       "경유": 1788.0
@@ -1624,13 +1624,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1798.0,
-        "source_date": "20261230",
-        "source_time": "094239"
+        "source_date": "20261231",
+        "source_time": "103402"
       },
       "경유": {
         "price": 1788.0,
-        "source_date": "20261230",
-        "source_time": "103427"
+        "source_date": "20261231",
+        "source_time": "103905"
       }
     }
   },
@@ -1638,7 +1638,7 @@
     "schema_version": 2,
     "uni_id": "A0020665",
     "matched_name": "(주)대창석유직영 동명주유소",
-    "checked_at": "2026-12-30T15:34:08+09:00",
+    "checked_at": "2026-12-31T15:27:06+09:00",
     "prices": {
       "휘발유": 1749.0,
       "경유": 1730.0
@@ -1660,7 +1660,7 @@
     "schema_version": 2,
     "uni_id": "A0020545",
     "matched_name": "(주)아프리카주유소",
-    "checked_at": "2026-12-30T15:34:08+09:00",
+    "checked_at": "2026-12-31T15:27:06+09:00",
     "prices": {
       "휘발유": 1775.0,
       "경유": 1775.0
@@ -1668,13 +1668,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1775.0,
-        "source_date": "20261230",
-        "source_time": "105740"
+        "source_date": "20261231",
+        "source_time": "104805"
       },
       "경유": {
         "price": 1775.0,
-        "source_date": "20261230",
-        "source_time": "104748"
+        "source_date": "20261231",
+        "source_time": "103902"
       }
     }
   },
@@ -1682,7 +1682,7 @@
     "schema_version": 2,
     "uni_id": "A0020631",
     "matched_name": "웰컴신가주유소",
-    "checked_at": "2026-12-30T15:34:08+09:00",
+    "checked_at": "2026-12-31T15:27:06+09:00",
     "prices": {
       "휘발유": 1749.0,
       "경유": 1739.0,
@@ -1710,7 +1710,7 @@
     "schema_version": 2,
     "uni_id": "A0020385",
     "matched_name": "㈜대근주유소",
-    "checked_at": "2026-12-30T15:34:08+09:00",
+    "checked_at": "2026-12-31T15:27:06+09:00",
     "prices": {
       "휘발유": 1739.0,
       "경유": 1739.0
@@ -1718,13 +1718,13 @@
     "price_evidence": {
       "휘발유": {
         "price": 1739.0,
-        "source_date": "20261230",
-        "source_time": "105835"
+        "source_date": "20261231",
+        "source_time": "105807"
       },
       "경유": {
         "price": 1739.0,
-        "source_date": "20261230",
-        "source_time": "105635"
+        "source_date": "20261231",
+        "source_time": "105539"
       }
     }
   },
