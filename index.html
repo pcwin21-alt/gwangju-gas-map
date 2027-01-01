@@ -765,7 +765,7 @@
   <link rel="stylesheet" href="assets/theme.css?v=c42a25cb01d4">
   <link rel="stylesheet" href="assets/onnuri-policy.css?v=c9a3c8cf5625">
   <script src="assets/nationwide.js?v=c4a8135d9306"></script>
-<link rel="stylesheet" href="assets/fuel-ui/tokens.css?v=45814debca48"><link rel="stylesheet" href="assets/fuel-ui/components.css?v=8ed0dcbcb11a"><link rel="stylesheet" href="assets/fuel-ui/prototype.css?v=dc2c680cf796"><link rel="stylesheet" href="assets/fuel-ui/reference.css?v=5ad4566d4b52"><link rel="stylesheet" href="assets/fuel-ui/journey.css?v=f29959652188"><link rel="stylesheet" href="assets/fuel-ui/web.css?v=3033cee90ed8"><link rel="stylesheet" href="assets/onnuri-palette.css?v=2b6e6f6d41b7">
+<link rel="stylesheet" href="assets/fuel-ui/tokens.css?v=45814debca48"><link rel="stylesheet" href="assets/fuel-ui/components.css?v=8ed0dcbcb11a"><link rel="stylesheet" href="assets/fuel-ui/prototype.css?v=dc2c680cf796"><link rel="stylesheet" href="assets/fuel-ui/reference.css?v=5ad4566d4b52"><link rel="stylesheet" href="assets/fuel-ui/journey.css?v=f29959652188"><link rel="stylesheet" href="assets/fuel-ui/web.css?v=b516480042a4"><link rel="stylesheet" href="assets/onnuri-palette.css?v=2b6e6f6d41b7">
 </head>
 <body>
 <div class="app" id="fuelDesignApp">
@@ -821,9 +821,9 @@
 
         <div class="help-item"><b>더보기</b>에서 가격 순위·사용법·제보 등 보조 기능을 엽니다.</div>
         <div class="help-item"><b>📍 내 위치</b> → 현재 위치를 지도 중심으로 이동합니다. (브라우저 위치 권한 필요)</div>
-        <div class="help-item"><b>길찾기</b> → 주유소 팝업에서 카카오맵 또는 네이버지도를 바로 엽니다.</div>
+        <div class="help-item"><b>길찾기</b> → 주유소 팝업에서 카카오맵 또는 네이버 지도를 바로 엽니다.</div>
 
-        <div class="help-item"><b>↺ 초기화</b> → 필터·검색·지도 위치를 한 번에 원래대로 되돌립니다.</div>
+        <div class="help-item"><b>검색·지도 초기화</b> → 필터·검색·지도 위치를 한 번에 원래대로 되돌립니다.</div>
       </div>
 
       <hr class="help-divider">
@@ -879,7 +879,7 @@
       </div>
       <div class="filter-selects">
       <label class="national-select" id="regionalPaymentField" hidden><span>지역화폐 선택</span><select id="regionalPayment" aria-label="지역화폐 선택"><option value="local">지역화폐 전체</option></select></label>
-      <label class="national-select"><span>온누리 유형</span><select id="onnuriMethod" aria-label="온누리 결제 유형"><option value="all">전체</option><option value="digital">디지털</option><option value="paper">지류</option></select></label>
+      <label class="national-select"><span>온누리 종류</span><select id="onnuriMethod" aria-label="온누리 종류"><option value="all">전체</option><option value="digital">디지털</option><option value="paper">지류</option></select></label>
       <label class="national-select"><span>유종</span><select id="fuelSelect" aria-label="유종 선택"><option value="all">전체</option><option value="liquid">휘발유·경유</option><option value="lpg">LPG</option></select></label>
       <label class="national-select"><span>시·군·구</span><select id="districtSelect" aria-label="시군구 선택"><option value="all">전체 지역</option></select></label>
       </div>
@@ -919,11 +919,11 @@
     <nav class="tools-actions" aria-label="지도 도구">
       <button class="rank-btn" id="rankBtn">가격 순위</button>
       <button id="helpBtn" type="button">사용법 안내</button>
-      <button id="regionalBenefitsMenu" type="button" aria-haspopup="dialog" aria-controls="regionalBenefitsDialog">지역화폐 혜택</button>
+      <button id="regionalBenefitsMenu" type="button" aria-haspopup="dialog" aria-controls="regionalBenefitsDialog">지역화폐 소식</button>
       <button id="policyMenuOpen" type="button" aria-haspopup="dialog" aria-controls="policyDialog">온누리 혜택·정책</button>
 
       <label class="theme-picker" for="themeMode"><span>화면 테마</span><select id="themeMode" aria-label="화면 테마"><option value="system">기기 설정</option><option value="light">밝게</option><option value="dark">어둡게</option></select></label>
-      <button class="reset-btn" id="resetBtn">↺ 초기화</button>
+      <button class="reset-btn" id="resetBtn">검색·지도 초기화</button>
       <button class="nearby-btn" id="nearbyBtn">↗ 주변 내보내기</button>
       <button class="updates-trigger" id="updatesBtn" type="button" aria-haspopup="dialog" aria-controls="updatesDialog">업데이트 내역</button>
       <button class="report-trigger-btn" id="reportTriggerBtn">+ 제보</button>
@@ -944,6 +944,10 @@
         <p id="merchantFreshness" role="status"></p>
         <p>유가: 하루 1회 조회 · 가맹점: 확인된 자료부터 순차 반영</p>
         <p>공식 검색·품목 자료로 확인한 주유소입니다. 전국 모든 가맹점이 포함된 것은 아닙니다.</p>
+      </section>
+      <section class="updates-release">
+        <h3><time datetime="2027-01-01">2027.01.01</time></h3>
+        <ul><li>가는 길에 들르는 기능의 이름을 ‘가는 길’로 통일해 기름 이름 ‘경유’와 구분했습니다. 버튼 순서와 여백, 주소 줄바꿈을 정리하고 더 걸리는 시간을 알아보기 쉽게 바꿨습니다.</li></ul>
       </section>
       <section class="updates-release">
         <h3><time datetime="2026-10-30">2026.10.30</time></h3>
@@ -989,7 +993,7 @@
         <button class="nearby-panel-close" id="nearbyPanelClose">✕</button>
       </div>
       <div class="nearby-note">
-        네이버지도·카카오맵 즐겨찾기 일괄 저장용 공개 API는 없어, 가까운 주유소 링크 목록으로 대신 내보냅니다.
+        네이버 지도·카카오맵 즐겨찾기 일괄 저장용 공개 API는 없어, 가까운 주유소 링크 목록으로 대신 내보냅니다.
       </div>
       <div class="nearby-controls">
         <label>
@@ -1012,7 +1016,7 @@
       </div>
       <div class="nearby-actions">
         <button class="nearby-action-btn" id="copyNearbyKakao">카카오맵</button>
-        <button class="nearby-action-btn" id="copyNearbyNaver">네이버지도</button>
+        <button class="nearby-action-btn" id="copyNearbyNaver">네이버 지도</button>
         <button class="nearby-action-btn secondary" id="copyNearbyCsv">CSV</button>
       </div>
       <div class="nearby-list" id="nearbyList">
@@ -1107,7 +1111,7 @@
     <p class="journey-meta journey-route-note">경로 확인 시 출발지·목적지 좌표가 카카오모빌리티에 전달돼요.</p>
     <div class="journey-primary"><button id="journeyCalculate" type="button">경로 확인</button><button id="journeyMap" type="button" hidden>지도 크게 보기</button></div>
     <div class="journey-support"><button id="journeyNavigate" type="button">내비로 안내받기</button><button id="journeyCopy" type="button">주소 복사</button></div>
-    <div id="journeyApps" class="journey-apps" hidden><button data-journey-app="naver" type="button">네이버지도로 열기</button><button data-journey-app="kakao" type="button">카카오맵으로 열기</button><p class="journey-meta">선택한 주유소 위치를 지도앱으로 전달해요.</p></div>
+    <div id="journeyApps" class="journey-apps" hidden><button data-journey-app="naver" type="button">네이버 지도로 열기</button><button data-journey-app="kakao" type="button">카카오맵으로 열기</button><p class="journey-meta">선택한 주유소 위치가 지도 앱에서 열려요.</p></div>
     <p class="journey-meta">주유 전 사용할 결제수단과 현장 유가를 확인해 주세요. 예상 이동시간에 주유·대기 시간은 포함되지 않아요.</p>
   </div>
 </section>
@@ -1116,30 +1120,30 @@
     <!-- ONNURI_POLICY_ENTRY_START -->
     <div class="map-policy-actions">
       <button id="policyOpen" type="button" aria-haspopup="dialog" aria-controls="policyDialog" data-no-i18n><span id="policyLabel">온누리 혜택·정책</span><span id="policySpecial" aria-hidden="true" hidden></span><span class="policy-info" aria-hidden="true">i</span></button>
-      <button id="regionalBenefitsOpen" type="button" aria-haspopup="dialog" aria-controls="regionalBenefitsDialog" data-no-i18n hidden><span id="regionalBenefitsLabel">지역화폐 혜택</span><span class="policy-info" aria-hidden="true">i</span></button>
+      <button id="regionalBenefitsOpen" type="button" aria-haspopup="dialog" aria-controls="regionalBenefitsDialog" data-no-i18n hidden><span id="regionalBenefitsLabel">지역화폐 소식</span><span class="policy-info" aria-hidden="true">i</span></button>
     </div>
     <!-- ONNURI_POLICY_ENTRY_END -->
-    <button id="tripLauncher" class="trip-launcher" type="button" aria-label="경유 주유소 찾기 열기" aria-controls="tripPanel" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h8a4 4 0 0 1 0 8H9a4 4 0 0 0-4 4h12"/></svg><span data-i18n-context="route-stop">경유</span><span id="tripLauncherCount" class="trip-launcher-count" aria-hidden="true" hidden></span></button>
-    <details class="trip-panel" id="tripPanel" aria-label="경유 주유소 찾기">
+    <button id="tripLauncher" class="trip-launcher" type="button" aria-label="가는 길 주유소 찾기 열기" aria-controls="tripPanel" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h8a4 4 0 0 1 0 8H9a4 4 0 0 0-4 4h12"/></svg><span>가는 길</span><span id="tripLauncherCount" class="trip-launcher-count" aria-hidden="true" hidden></span></button>
+    <details class="trip-panel" id="tripPanel" aria-label="가는 길 주유소 찾기">
     <summary class="trip-trigger">
       <svg class="trip-trigger-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h8a4 4 0 0 1 0 8H9a4 4 0 0 0-4 4h12"/></svg>
-      <span class="trip-trigger-copy"><h2 class="trip-heading">경유 주유소 찾기</h2></span>
-      <span class="trip-trigger-state" aria-hidden="true"><span class="trip-trigger-open">열기 ＋</span><span class="trip-trigger-close">최소화 −</span></span>
+      <span class="trip-trigger-copy"><h2 class="trip-heading">가는 길 주유소 찾기</h2></span>
+      <span class="trip-trigger-state" aria-hidden="true"><span class="trip-trigger-open">열기 ＋</span><span class="trip-trigger-close">접기</span></span>
     </summary>
     <div class="trip-body">
       <form class="trip-form" id="tripForm">
-        <div class="trip-field"><label for="tripDestination">최종 목적지</label>
+        <div class="trip-field"><label for="tripDestination">목적지</label>
           <input id="tripDestination" placeholder="어디로 가시나요?" autocomplete="off"><p class="trip-selected" id="tripDestinationSelected"></p>
         </div>
         <button class="trip-primary" id="tripRecommend" type="submit">목적지 검색</button>
         <details id="tripSettings" class="trip-settings">
-          <summary><span>출발지·조건 변경</span><span id="tripSettingsSummary">내 위치 · 모든 결제수단 · 휘발유·경유</span></summary>
+          <summary><span>출발지·결제수단·유종</span><span id="tripSettingsSummary">내 위치 · 모든 결제수단 · 휘발유·경유</span></summary>
           <div class="trip-field"><label for="tripStart">출발지</label>
             <div class="trip-input-row"><input id="tripStart" placeholder="비워두면 내 위치" autocomplete="off"><button id="tripSearchStart" type="button">검색</button><button id="tripLocation" type="button">내 위치</button></div><p class="trip-selected" id="tripStartSelected"></p>
           </div>
       <div class="trip-search-options">
         <label for="tripPayment">결제수단</label><select id="tripPayment"><option value="all">전체</option><option value="onnuri">온누리</option><option value="local">지역화폐 전체</option></select>
-        <label for="tripFuel">연료</label><select id="tripFuel"><option value="liquid">휘발유·경유 주유소</option><option value="lpg">LPG 충전소</option><option value="all">전체</option></select>
+        <label for="tripFuel">유종</label><select id="tripFuel"><option value="liquid">휘발유·경유</option><option value="lpg">LPG 충전소</option><option value="all">전체</option></select>
         <label for="tripMethod">온누리 종류</label><select id="tripMethod"><option value="any">전체</option><option value="digital">디지털</option><option value="paper">지류</option></select>
       </div>
         </details>
@@ -1147,12 +1151,12 @@
       <div id="tripChoices"></div>
       <p id="tripRouteSummary"></p>
       <p class="trip-status" id="tripStatus" role="status" aria-live="polite"></p>
-      <div class="trip-map-actions"><button id="tripEdit" type="button" hidden>경로 수정</button><button id="tripShowMap" type="button" hidden>지도 보기</button><button id="tripClear" type="button" hidden>지우기</button></div>
-      <details class="trip-criteria" id="tripCriteria"><summary id="tripCriterionSummary">추가 5분 미만 · 조건 변경</summary><div class="trip-recommendation" id="tripRecommendation">
+      <div class="trip-map-actions"><button id="tripEdit" type="button" hidden>경로 수정</button><button id="tripShowMap" type="button" hidden>지도 보기</button><button id="tripClear" type="button" hidden>경로 지우기</button></div>
+      <details class="trip-criteria" id="tripCriteria"><summary id="tripCriterionSummary">추천 기준 · 추가 5분 미만</summary><div class="trip-recommendation" id="tripRecommendation">
         <label for="tripCriterion">추천 기준</label><select id="tripCriterion"><option value="time">추가 이동시간</option><option value="distance">경로와의 거리</option></select>
         <label for="tripLimit" id="tripLimitLabel">추가 이동 한도</label><select id="tripLimit"><option value="5">5분 미만</option><option value="10">10분 미만</option><option value="15">15분 미만</option></select>
       </div></details><button type="button" id="tripRefresh" hidden>다시 조회</button>
-      <details class="trip-window-settings"><summary>창 설정</summary><div class="trip-window-tools"><label for="tripOpacity">배경 불투명도</label><select id="tripOpacity"><option value="1">100%</option><option value="0.9">90%</option><option value="0.75">75%</option></select></div></details>
+      <details class="trip-window-settings"><summary>창 투명도</summary><div class="trip-window-tools"><label for="tripOpacity">배경 불투명도</label><select id="tripOpacity"><option value="1">100%</option><option value="0.9">90%</option><option value="0.75">75%</option></select></div></details>
       <div class="trip-results" id="tripResults"></div>
       <p class="trip-note trip-attribution">경로 OSRM · 도로 데이터 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
       <details class="trip-disclosure"><summary>경로 계산 안내</summary><p class="trip-note">도로 경로 기반 시험 기능입니다. 실시간 교통·주유시간·주유소 진입 방향은 반영하지 않으며 내비 경로와 다를 수 있습니다. 경로 서비스에 연결되지 않으면 직선거리 기준으로 고르고 그렇게 표시합니다. 비교를 누르면 출발지·목적지·후보 좌표가 OSRM 경로 서비스에 전달됩니다. <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p></details>
@@ -1165,9 +1169,9 @@
     <div class="map-search-tools">
       <button class="search-area-btn" id="searchAreaBtn" type="button" aria-controls="nationalResults" aria-expanded="false">현재 지도에서 주유소 찾기</button>
     <details class="national-results" id="nationalResults" data-size="half">
-      <summary aria-label="조회 결과 닫기" title="조회 결과 닫기">조회 결과 <span id="listCount"></span></summary>
+      <summary aria-label="주유소 목록 닫기" title="주유소 목록 닫기">주유소 목록 <span id="listCount"></span></summary>
       <div class="results-body" id="resultsBody">
-      <div class="results-toolbar"><label>범위<select id="resultsScope"><option value="region">선택 지역</option><option value="map">찾은 범위</option></select></label><label>정렬<select id="resultsOrder"><option value="name">이름순</option><option value="distance" disabled>가까운 순</option></select></label><button id="resultsSize" type="button" aria-label="목록 전체로 펼치기" aria-expanded="false">크게</button></div>
+      <div class="results-toolbar"><label>범위<select id="resultsScope"><option value="region">선택 지역</option><option value="map">지도 범위</option></select></label><label>정렬<select id="resultsOrder"><option value="name">이름순</option><option value="distance" disabled>가까운 순</option></select></label><button id="resultsSize" type="button" aria-label="목록 전체로 펼치기" aria-expanded="false">크게</button></div>
       <p id="listScope">선택한 지역·검색어·필터에 따른 목록</p>
       <p id="nationalSummary" role="status" aria-live="polite"></p>
       <div id="stationList"></div><button id="moreStations" type="button">더 보기</button>
@@ -1525,7 +1529,7 @@ function buildInfoHtml(station) {
       return `<span class="price-item"><span class="fuel-label">${k}</span>${GasPriceDisplay.html(p[k], station)}</span>`;
     }).join('');
     const dates=(PRICE_INFO[station.id]?.source_dates||[]).map(d=>String(d).replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3'));
-    if(items)priceHtml = `<div class="prices">${items}<div class="price-source">Opinet ${dates.join(' / ') || '기준일 미확인'} 기준</div></div>`;
+    if(items)priceHtml = `<div class="prices">${items}<div class="price-source">오피넷 ${dates.join(' / ') || '기준일 미확인'} 기준</div></div>`;
   }
 
   function bindRouteLink(el, action) {
@@ -1616,8 +1620,8 @@ function buildInfoHtml(station) {
   const naverRouteBtn = document.createElement('a');
   naverRouteBtn.className = 'route-btn naver';
   naverRouteBtn.href = getNaverMapWebUrl(station);
-  naverRouteBtn.textContent = '네이버지도';
-  naverRouteBtn.title = '네이버지도 길찾기';
+  naverRouteBtn.textContent = '네이버 지도';
+  naverRouteBtn.title = '네이버 지도 길찾기';
   naverRouteBtn.target = '_blank';naverRouteBtn.rel = 'noopener';
   bindRouteLink(naverRouteBtn, () => openNaverMap(station));
 
@@ -1626,7 +1630,7 @@ function buildInfoHtml(station) {
   wrap.appendChild(routeActions);
   if(station.route_eligible===true){
   const via = document.createElement('button');
-  via.className = 'route-btn station-via'; via.type = 'button'; via.textContent = '이 주유소 경유';
+  via.className = 'route-btn station-via'; via.type = 'button'; via.title = '이 주유소에 들렀다가 목적지로 가는 경로'; via.textContent = '들렀다 가기';
   via.addEventListener('click', () => {closeStationOverlay();window.GasRoutePlanner?.chooseStation(station);});
   wrap.appendChild(via);
   }
@@ -2216,10 +2220,10 @@ function closeHelp() { helpModal.classList.remove('open'); }
 </script>
 <script src="assets/route-core.js?v=65b156c6521c"></script>
 <script src="assets/route-map.js?v=a3f9eb9b10f0"></script>
-<script src="assets/route-planner.js?v=0e2f880bfe48"></script>
+<script src="assets/route-planner.js?v=71a507f1ba2e"></script>
 <script src="assets/updates.js?v=db39e7a48351"></script>
 <script src="assets/visual-refresh.js?v=58440547ed92"></script>
-<script src="assets/nationwide-ui.js?v=180fa2e746c5"></script>
+<script src="assets/nationwide-ui.js?v=db85c62d7148"></script>
 <script src="assets/simple-controls.js?v=490493334111"></script>
 <script src="assets/region-picker.js?v=6bf30e1a5cbd"></script>
 <script src="assets/ux-fixes.js?v=7f1466bfd7ca"></script>
@@ -2228,7 +2232,7 @@ function closeHelp() { helpModal.classList.remove('open'); }
 <script src="assets/district-context-core.js?v=0934e655aaf9"></script>
 <script src="assets/district-context.js?v=d23e69d03527"></script>
 <script src="assets/municipal-boundaries.js?v=1e654a7ae978" data-src="assets/municipal-boundary-lines.json?v=776360916dcb"></script>
-<script src="assets/route-window.js?v=b24e4dc651ba"></script>
+<script src="assets/route-window.js?v=58fdc2cfd517"></script>
 <script src="assets/search-flow.js?v=50f68b49c146"></script>
 
 <script src="assets/onnuri-policy-data.js?v=a7a503b34b08"></script>
@@ -2236,6 +2240,6 @@ function closeHelp() { helpModal.classList.remove('open'); }
 <script src="assets/onnuri-policy.js?v=9f8d0b6338b3"></script>
 <script src="assets/regional-benefits-data.js?v=cbd9d82b9aba"></script>
 <script src="assets/regional-benefits.js?v=4aa30811ae83"></script>
-<script src="assets/fuel-ui/prototype.js?v=af229dbdba41"></script><script src="assets/onnuri-pin-themes.js?v=a67ee0534b11"></script><script src="assets/fuel-ui/reference.js?v=b4e7597ebc4f"></script><script>window.GasJourneyConfig={endpoint:"",externalNavigationEnabled:true};</script><script src="assets/fuel-journey-core.js?v=1b49c13b1003"></script><script src="assets/fuel-ui/journey.js?v=d9f29f536f30"></script>
+<script src="assets/fuel-ui/prototype.js?v=af229dbdba41"></script><script src="assets/onnuri-pin-themes.js?v=a67ee0534b11"></script><script src="assets/fuel-ui/reference.js?v=b4e7597ebc4f"></script><script>window.GasJourneyConfig={endpoint:"",externalNavigationEnabled:true};</script><script src="assets/fuel-journey-core.js?v=1b49c13b1003"></script><script src="assets/fuel-ui/journey.js?v=cf4d2985023d"></script>
 </body>
 </html>

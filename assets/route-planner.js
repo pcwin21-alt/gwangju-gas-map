@@ -9,7 +9,7 @@
     const isOnnuri = byId('tripPayment').value === 'onnuri';
     byId('tripMethod').disabled = !isOnnuri;
     if (!isOnnuri) byId('tripMethod').value = 'any';
-    byId('tripRecommend').textContent = destination ? (requestedStop?'이 주유소로 경유 연결':'경유 주유소 찾기') : '목적지 검색';
+    byId('tripRecommend').textContent = destination ? (requestedStop?'이 주유소에 들렀다 가기':'가는 길 주유소 찾기') : '목적지 검색';
     const payment = byId('tripPayment').value==='all'?'모든 결제수단':GasRegionalCurrency.label(byId('tripPayment').value);
     const fuel = {all:'모든 유종', liquid:'휘발유·경유', lpg:'LPG'}[byId('tripFuel').value];
     const method = {any:'', paper:'지류', digital:'디지털'}[byId('tripMethod').value];
@@ -35,7 +35,7 @@
     byId(kind === 'start' ? 'tripStartSelected' : 'tripDestinationSelected').textContent = '선택됨: ' + point.name;
     byId('tripChoices').replaceChildren();
     syncControls();
-    say(requestedStop?'경유할 주유소: '+requestedStop.name+' · 출발지와 목적지를 선택하세요.':destination ? '경유 주유소를 찾으면 추가 이동시간을 비교합니다.' : '목적지를 검색해 선택하세요.');
+    say(requestedStop?'들를 주유소: '+requestedStop.name+' · 출발지와 목적지를 선택하세요.':destination ? '가는 길 주유소를 찾으면 더 걸리는 시간을 비교해요.' : '목적지를 검색해 선택하세요.');
     if (kind === 'destination') byId('tripRecommend').focus();
     if(auto&&start&&destination)return recommend();
   }
@@ -60,7 +60,8 @@
         const point = {lat:Number(p.y), lng:Number(p.x), name:p.place_name};
         if (!core.validPoint(point)) return;
         const button = document.createElement('button');button.type='button';button.className='trip-choice';
-        button.textContent = p.place_name + ' · ' + (p.road_address_name || p.address_name);
+        button.textContent = p.place_name;
+        const address = document.createElement('small');address.textContent = p.road_address_name || p.address_name;button.append(address);
         button.addEventListener('click',()=>selectPoint(kind,point));choices.append(button);
       });
     });
@@ -70,33 +71,41 @@
   }
   function syncCriterion() {
     const distance=byId('tripCriterion').value==='distance';
-    byId('tripCriterionSummary').textContent=(distance?`경로 ${byId('tripLimit').value}km 이내`:`추가 ${byId('tripLimit').value}분 미만`)+' · 조건 변경';
+    byId('tripCriterionSummary').textContent='추천 기준 · '+(distance?`경로 ${byId('tripLimit').value}km 이내`:`추가 ${byId('tripLimit').value}분 미만`);
   }
   function finishResults(complete=false) {
     panel.classList.add('has-results');for(const id of ['tripEdit','tripShowMap','tripClear'])byId(id).hidden=false;
     byId('tripRefresh').hidden=true;
     syncCriterion();
     if(complete)byId('tripCriteria').open=false;
-    byId('tripRouteSummary').textContent=start.name+' → '+destination.name+(lastRoute?(lastRoute.straight?` · 직선거리 ${(lastRoute.meters/1000).toFixed(1)}km`:` · 약 ${Math.ceil(lastRoute.seconds/60)}분 · ${(lastRoute.meters/1000).toFixed(1)}km`):'');
+    byId('tripRouteSummary').textContent=start.name+' → '+destination.name+(lastRoute?(lastRoute.straight?`\n직선거리 ${(lastRoute.meters/1000).toFixed(1)}km`:`\n약 ${Math.ceil(lastRoute.seconds/60)}분 · ${(lastRoute.meters/1000).toFixed(1)}km`):'');
   }
   function routeActions(station) {
     const actions=document.createElement('div');actions.className='trip-actions';
     const naver=document.createElement('a');naver.className='trip-link trip-primary';
-    naver.textContent='네이버 내비로 경유';
+    naver.textContent='네이버 내비';naver.setAttribute('aria-label',station.name+'에 들렀다 가기, 네이버 내비로 열기');
     naver.href=core.naverUrl(start,station,destination,/Android/i.test(navigator.userAgent),location.hostname);
     naver.addEventListener('click',e=>{
-      if(!isMobileDevice()){e.preventDefault();say('네이버 내비 연결은 휴대폰에서 사용하세요. PC에서는 카카오맵 경유 경로를 열 수 있습니다.');}
+      if(!isMobileDevice()){e.preventDefault();say('네이버 내비 연결은 휴대폰에서 사용하세요. PC에서는 카카오맵으로 경로를 열 수 있습니다.');}
     });
-    const kakao=document.createElement('a');kakao.className='trip-link trip-secondary';kakao.textContent='카카오맵 경유';
+    const kakao=document.createElement('a');kakao.className='trip-link trip-secondary';kakao.textContent='카카오맵';kakao.setAttribute('aria-label',station.name+'에 들렀다 가기, 카카오맵으로 열기');
     kakao.href=core.kakaoUrl(start,station,destination);kakao.target='_blank';kakao.rel='noopener';
     actions.append(naver,kakao);return actions;
+  }
+  // 초 단위는 예상치에 없는 정밀도라 분으로 줄인다. 경로와의 거리는 그 기준으로 고를 때만 보여 준다.
+  function travelText(estimate) {
+    if(!estimate)return '추가 이동시간 미계산';
+    const km=(estimate.addedMeters/1000).toFixed(1);
+    if(estimate.straight)return `직선거리 기준 약 ${km}km 더 이동 · 시간은 계산하지 못했어요`;
+    const seconds=Number.isFinite(estimate.addedSeconds)?estimate.addedSeconds:0;
+    const near=byId('tripCriterion').value==='distance'&&Number.isFinite(estimate.routeKm)?` · 경로에서 ${estimate.routeKm.toFixed(1)}km`:'';
+    if(seconds<30&&estimate.addedMeters<100)return '거의 돌아가지 않아요'+near;
+    return `약 ${Math.max(1,Math.round(seconds/60))}분 더 걸려요 · ${km}km 추가`+near;
   }
   function showStation(station, estimate, index, best=false) {
     const card=document.createElement('article');card.className='trip-result';
     const title=document.createElement('h3');title.textContent=(index?`${index}. `:'')+station.name;card.append(title);
     if(best){const badge=document.createElement('p');badge.className='trip-best';badge.textContent='가장 적게 돌아가요';card.append(badge);}
-    const seconds=Number.isFinite(estimate?.addedSeconds)?Math.floor(estimate.addedSeconds):0;
-    const added=seconds<60?`${seconds}초`:`${Math.floor(seconds/60)}분 ${seconds%60}초`;
     for(const value of [station.address,methods(station)]){
       const p=document.createElement('p');p.textContent=value;card.append(p);
     }
@@ -111,11 +120,11 @@
       card.append(block);
     }
     const travel=document.createElement('p');travel.className='trip-travel';
-    travel.textContent=estimate?.straight ? `직선거리 기준 약 ${(estimate.addedMeters/1000).toFixed(1)}km 더 이동 · 시간은 계산하지 못했어요` : estimate ? `추가 이동 약 ${added} · ${(estimate.addedMeters/1000).toFixed(1)}km${Number.isFinite(estimate.routeKm)?` · 경로에서 ${estimate.routeKm.toFixed(1)}km`:''}` : '추가 이동시간 미계산';card.append(travel);
+    travel.textContent=travelText(estimate);card.append(travel);
     const info=document.createElement('p');info.className='trip-note';
     info.textContent=GasMerchantDisplay.verificationText(station);card.append(info);
     const actions=routeActions(station);
-    if(index){const focus=document.createElement('button');focus.type='button';focus.textContent='지도에서 보기';focus.addEventListener('click',()=>{window.GasTripWindow?.minimize();window.GasRouteMap?.focus(station.id);});actions.append(focus);}
+    if(index){const focus=document.createElement('button');focus.type='button';focus.textContent='위치 보기';focus.addEventListener('click',()=>{window.GasTripWindow?.minimize();window.GasRouteMap?.focus(station.id);});actions.append(focus);}
     card.append(actions);return card;
   }
   const zoneLabels={start:'출발지 근처',way:'가는 길',end:'목적지 근처'};
@@ -155,8 +164,8 @@
     if(window.GasTripWindow)window.GasTripWindow.open();else panel.open=true;
     if(!station.route_eligible || !core.validPoint(station)) {say('이 장소는 상세 좌표 또는 자동차 주유 업종 확인이 필요합니다.');return;}
     requestedStop=station;clearResults();syncControls();
-    if(!destination){say(station.name+' 경유를 선택했습니다. 최종 목적지를 검색하세요.');byId('tripDestination').focus();return;}
-    if(!start){byId('tripSettings').open=true;say(station.name+' 경유를 선택했습니다. 출발지를 선택하거나 경유 연결을 누르세요.');return;}
+    if(!destination){say(station.name+'에 들렀다 갈게요. 목적지를 검색하세요.');byId('tripDestination').focus();return;}
+    if(!start){byId('tripSettings').open=true;say(station.name+'에 들렀다 갈게요. 출발지를 고르거나 ‘이 주유소에 들렀다 가기’를 누르세요.');return;}
     try { await requireStart();clearResults();results.append(showStation(station));finishResults();say('출발지 → '+station.name+' → '+destination.name); }
     catch(e){if (!start) byId('tripSettings').open=true;say(e.message || '출발지를 입력하거나 위치 권한을 허용하세요.');}
   }
@@ -263,5 +272,5 @@
   const onnuri=metadata.onnuri;
   const onnuriSummary=onnuri?.status==='confirmed' ? `공식 검색 ${onnuri.checked_at.slice(0,10)} 확인 ${onnuri.matched_count}곳 · 과거 기록 ${onnuri.unmatched_count}곳` : (onnuri?.source_date ? `공식 자료 ${onnuri.source_date} 대조 ${onnuri.matched_count}곳` : '최근 전체 갱신 미완료');
   byId('merchantFreshness').textContent=`지역화폐 조회 ${metadata.saengsaeng?.checked_at?.slice(0,10)||'미확인'} · 온누리 ${onnuriSummary}${onnuri?.refresh_error ? ' · 새 조회 실패, 이전 자료 유지' : ''}`;
-  window.GasRoutePlanner={chooseStation,clearForMapSearch(){clearResults();say('지도 검색 조건이 변경되어 경로 표시를 지웠습니다. 경유 찾기를 다시 누르면 비교할 수 있습니다.');}};
+  window.GasRoutePlanner={chooseStation,clearForMapSearch(){clearResults();say('지도 검색 조건이 변경되어 경로 표시를 지웠습니다. 가는 길 찾기를 다시 누르면 비교할 수 있습니다.');}};
 })();

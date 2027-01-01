@@ -73,7 +73,7 @@
   function refreshMapCount() {
     if(!hasMap)return;
     const all=items(),count=core.select(all,{bounds:boundsNow()}).length;
-    const label=scope.value==='cluster'?'묶인 주유소':scope.value==='map'?'찾은 범위':(state.region==='all'?'전국':state.region)+' 조건 결과';
+    const label=scope.value==='cluster'?'묶인 주유소':scope.value==='map'?'지도 범위':(state.region==='all'?'전국':state.region)+' 조건 결과';
     byId('listScope').textContent=label+' · '+(order.value==='distance'?'내 위치 가까운 순':'이름순')+' · 현재 지도 안 '+count+'곳';
   }
   function render(reset=false) {

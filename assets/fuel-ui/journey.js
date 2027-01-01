@@ -5,6 +5,10 @@
   if(!core||!panel||!window.kakao?.maps)return;
   const config=window.GasJourneyConfig||{},local=['localhost','127.0.0.1'].includes(location.hostname),routeAvailable=Boolean(config.endpoint);
   panel.dataset.routeAvailable=String(routeAvailable);
+  if(!routeAvailable){
+    by('journeyCopy').parentElement.before(by('journeyApps'));
+    panel.querySelector('.journey-body').lastElementChild.textContent='주유 전에 쓸 수 있는 결제수단과 현장 유가를 확인해 주세요.';
+  }
   let station,origin,destination,overlays=[],routeBounds,view,controller,generation=0,searchVersion=0,historyOpen=false,picking=false,routeIsFixture=false;
   const say=text=>by('journeyStatus').textContent=text||'';
   function stop(){generation++;controller?.abort();controller=null;by('journeyCalculate').disabled=false;}
@@ -52,7 +56,7 @@
     by('journeyStation').textContent=station.name;by('journeyAddress').textContent=station.address;
     if(typeof currentLocation!=='undefined'&&core.point(currentLocation))origin={...currentLocation,name:'내 위치'};
     by('journeyOrigin').textContent=origin?.name||'출발지를 선택해 주세요';
-    by('journeyTitle').textContent=routeAvailable?'주유소까지 경로':'지도앱으로 길찾기';
+    by('journeyTitle').textContent=routeAvailable?'주유소까지 경로':'지도 앱으로 길찾기';
     panel.setAttribute('aria-label',by('journeyTitle').textContent);
     by('journeyApps').hidden=routeAvailable;by('journeyRestore').hidden=true;by('stationDetails').hidden=true;by('nationalResults').open=false;
     panel.hidden=false;say('');
@@ -67,7 +71,8 @@
     route.textContent=routeAvailable?'경로 보기':'길찾기';
     route.disabled=selected.route_eligible!==true;route.addEventListener('click',()=>open(selected));
     const copy=document.createElement('button');copy.type='button';copy.textContent='주소 복사';copy.addEventListener('click',()=>copyAddress(selected));
-    actions.append(route,copy);host.firstElementChild.append(actions);
+    // 들렀다 가기를 길찾기 바로 다음에 둔다. 없는 화면에서는 그대로 두 버튼만 남는다.
+    const via=host.querySelector('.station-via');actions.append(route);if(via)actions.append(via);actions.append(copy);host.firstElementChild.append(actions);
     const feedback=document.createElement('p');feedback.className='journey-copy-status journey-meta';feedback.setAttribute('role','status');host.firstElementChild.append(feedback);
   }).observe(by('stationDetails'),{childList:true,subtree:true});
   by('journeyClose').addEventListener('click',exit);
@@ -127,7 +132,7 @@
     stop();clearRoute();const token=generation;controller=new AbortController();const active=controller;
     by('journeyCalculate').disabled=true;say('자동차 경로를 확인하고 있어요.');const timer=setTimeout(()=>active.abort(),12000);
     try{
-      if(!config.endpoint)throw new Error('자동차 경로 연결을 준비 중이에요. 주소를 복사하거나 지도앱에서 위치를 확인해 주세요.');
+      if(!config.endpoint)throw new Error('자동차 경로 연결을 준비 중이에요. 주소를 복사하거나 지도 앱에서 위치를 확인해 주세요.');
       const fetchRoute=async payload=>{
         const response=await fetch(config.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:active.signal});
         const body=await response.json();if(!response.ok)throw new Error(body.message||'경로를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.');return core.route(body);
@@ -139,7 +144,7 @@
       }
       if(token!==generation)return;
       routeIsFixture=Boolean(data.fixture);
-      by('journeyTitle').textContent=destination?'주유소 경유 경로':'주유소까지 경로';
+      by('journeyTitle').textContent=destination?'주유소에 들렀다 가는 경로':'주유소까지 경로';
       panel.setAttribute('aria-label',by('journeyTitle').textContent);
       by('journeyEstimate').textContent=`${destination?'전체 ':''}약 ${Math.max(1,Math.ceil(data.seconds/60))}분 · ${(data.meters/1000).toFixed(1)}km`;
       by('journeyRouteDate').textContent=(data.fixture?'검수용 모의 응답 · 실제 운전에 사용하지 마세요.':data.provider+' · '+new Date(data.checkedAt).toLocaleTimeString('ko-KR')+' 조회')+' · 주유·대기 시간 제외';
@@ -156,7 +161,7 @@
     finally{clearTimeout(timer);if(token===generation)by('journeyCalculate').disabled=false;}
   });
   by('journeyMap').addEventListener('click',()=>{panel.hidden=true;by('journeyRestore').hidden=false;by('journeyRestore').textContent=routeIsFixture?'모의 경로 · 다시 보기':'경로 다시 보기';requestAnimationFrame(fitRoute);});
-  by('journeyNavigate').addEventListener('click',()=>{by('journeyApps').hidden=!by('journeyApps').hidden;if(destination)say('지도앱은 주유소까지만 안내해요. 최종 목적지: '+destination.name);});
+  by('journeyNavigate').addEventListener('click',()=>{by('journeyApps').hidden=!by('journeyApps').hidden;if(destination)say('지도 앱은 주유소까지만 안내해요. 최종 목적지: '+destination.name);});
   function openNaver(selected){
     const web=getNaverMapWebUrl(selected);
     if(!isMobileDevice()){window.open(web,'_blank','noopener');return;}
@@ -164,7 +169,7 @@
     openExternalUrl(core.naverPlaceUrl(selected,location.origin,android?web:''),android?null:web);
   }
   for(const button of panel.querySelectorAll('[data-journey-app]'))button.addEventListener('click',async()=>{
-    if(!local&&!config.externalNavigationEnabled)return say('이 환경에서는 지도앱 연결을 사용할 수 없어요. 주소를 복사해 주세요.');
+    if(!local&&!config.externalNavigationEnabled)return say('이 환경에서는 지도 앱 연결을 사용할 수 없어요. 주소를 복사해 주세요.');
     const app=button.dataset.journeyApp;
     const url=core.links(station,location.origin)[app];button.disabled=true;
     try{
@@ -172,8 +177,8 @@
       else if(app==='naver')openNaver(station);
       else if(config.externalNavigationEnabled||local){const opened=window.open(url,'_blank','noopener');void opened;}
       else throw new Error();
-      say('지도앱 연결을 요청했어요. 열리지 않으면 다른 지도앱을 선택하거나 주소를 복사해 주세요.');
-    }catch(_){say('지도앱을 열지 못했어요. 다른 지도앱을 선택하거나 주소를 복사해 주세요.');}
+      say('지도 앱 연결을 요청했어요. 열리지 않으면 다른 지도 앱을 선택하거나 주소를 복사해 주세요.');
+    }catch(_){say('지도 앱을 열지 못했어요. 다른 지도 앱을 선택하거나 주소를 복사해 주세요.');}
     finally{button.disabled=false;}
   });
   function dismissForChange(){if(historyOpen){historyOpen=false;const state={...history.state};delete state.fuelJourney;history.replaceState(state,'',location.href);close({restore:false});}}

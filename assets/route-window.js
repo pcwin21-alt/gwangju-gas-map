@@ -40,6 +40,6 @@
   opacity.addEventListener('change',()=>{paint();try{localStorage.setItem('gas-trip-opacity',opacity.value);}catch{}});
   window.addEventListener('gas:themechange',paint);
   const results=byId('tripResults');
-  new MutationObserver(()=>{const count=results.querySelectorAll('.trip-result').length;byId('tripLauncherCount').textContent=String(count);byId('tripLauncherCount').hidden=!count;launcher.setAttribute('aria-label',count?`경유 주유소 찾기 열기, 추천 ${count}곳`:'경유 주유소 찾기 열기');}).observe(results,{childList:true});
+  new MutationObserver(()=>{const count=results.querySelectorAll('.trip-result').length;byId('tripLauncherCount').textContent=String(count);byId('tripLauncherCount').hidden=!count;launcher.setAttribute('aria-label',count?`가는 길 주유소 찾기 열기, 추천 ${count}곳`:'가는 길 주유소 찾기 열기');}).observe(results,{childList:true});
   window.GasTripWindow={open,minimize};paint();sync();
 })();

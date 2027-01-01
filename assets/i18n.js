@@ -2,12 +2,13 @@
 (function(root) {
   'use strict';
   const messages = {
+    '가는 길 주유소 찾기 열기':'Open route station search','접기':'Hide','출발지·결제수단·유종':'Start, payment and fuel','경로 지우기':'Clear route','추천 기준':'Filter by','창 투명도':'Panel opacity','지역화폐 소식':'Local currency news','검색·지도 초기화':'Reset search and map','주유소 목록':'Stations','주유소 목록 닫기':'Close station list','지도 범위':'Map area','이 주유소에 들렀다 가기':'Route via this station','오피넷':'Opinet','선택한 주유소 위치가 지도 앱에서 열려요.':'The selected station opens in the map app.','주유 전에 쓸 수 있는 결제수단과 현장 유가를 확인해 주세요.':'Check accepted payment methods and the posted price before refueling.','이 주유소에 들렀다가 목적지로 가는 경로':'Route to your destination via this station','가는 길에 들르는 기능의 이름을 ‘가는 길’로 통일해 기름 이름 ‘경유’와 구분했습니다. 버튼 순서와 여백, 주소 줄바꿈을 정리하고 더 걸리는 시간을 알아보기 쉽게 바꿨습니다.':'Renamed route stops to avoid confusion with diesel, and tidied button order, spacing, address wrapping and detour times.',
     '검색어 지우기':'Clear search','필터 초기화':'Clear filters','지역 바꾸기':'Change region',
     '지역 선택':'Choose region','지역 선택 닫기':'Close region selection',
     '화면 테마':'Appearance','기기 설정':'System','밝게':'Light','어둡게':'Dark',
     '주유소 상세 닫기':'Close station details',
     '주유소':'Stations',
-    '직선거리':'Straight-line distance','이 주유소 경유':'Stop at this station','온누리 KB국민카드':'Onnuri KB Kookmin Card','최근 미확인':'Not recently verified','확인일 미확인':'Check date unknown','표시 중':'shown',
+    '직선거리':'Straight-line distance','들렀다 가기':'Stop here on the way','온누리 KB국민카드':'Onnuri KB Kookmin Card','최근 미확인':'Not recently verified','확인일 미확인':'Check date unknown','표시 중':'shown',
     '지도 보기':'Map view',
     '지도 확대':'Zoom in','지도 축소':'Zoom out','지도 확대 축소':'Map zoom',
     '내 위치로 이동':'Go to my location','위치 찾는 중':'Finding location',
@@ -18,7 +19,7 @@
     '어디로 가시나요?':'Where are you going?','목적지 검색':'Search destination',
     '출발지·조건 변경':'Change start / options','모든 결제수단':'All payments','모든 유종':'All fuels',
     '출발지 선택 필요':'Select a start','경로 계산 안내':'About route estimates',
-    '경유 주유소를 찾으면 추가 이동시간을 비교합니다.':'Find stations to compare detour times.',
+    '가는 길 주유소를 찾으면 더 걸리는 시간을 비교해요.':'Find stations to compare detour times.',
     '검색·지역·내 위치를 앞에 두고, 세부 조건은 필터로 모았습니다. 경유 찾기는 목적지부터 입력하고 출발지와 조건은 필요할 때 변경합니다.':'Search, region and location stay up front; detailed options are under Filters. Route search starts with the destination, with start and options available when needed.',
     '전국 온누리 주유소 지도':'Onnuri fuel stations across Korea',
     '할인 주유소 지도':'Fuel Deals Map',
@@ -65,7 +66,7 @@
     '가격 순위':'Lowest prices','→ 현재 보이는 주유소 중 휘발유·경유·LPG 가격 TOP 5를 확인합니다.':'→ See the top 5 lowest prices among the filtered stations.',
     '📍 내 위치':'📍 My location','내 위치':'My location',
     '→ 현재 위치를 지도 중심으로 이동합니다. (브라우저 위치 권한 필요)':'→ Center the map on your location. Browser location permission is required.',
-    '길찾기':'Directions','→ 주유소 팝업에서 카카오맵 또는 네이버지도를 바로 엽니다.':'→ Open KakaoMap or Naver Map from a station popup.',
+    '길찾기':'Directions','→ 주유소 팝업에서 카카오맵 또는 네이버 지도를 바로 엽니다.':'→ Open KakaoMap or Naver Map from a station popup.',
     '주변 내보내기':'Export nearby stations','↗ 주변 내보내기':'↗ Export nearby stations',
     '→ 내 위치 기준 가까운 주유소 링크 목록을 복사합니다.':'→ Copy links to stations near your location.',
     '↺ 초기화':'↺ Reset','→ 필터·검색·지도 위치를 한 번에 원래대로 되돌립니다.':'→ Reset filters, search and map view.',
@@ -86,7 +87,7 @@
     '유가: 3시간마다 갱신 · 가맹점: 매일 오전 6시 30분 확인':'Fuel prices: every 3 hours · Merchants: daily at 06:30 KST',
     '온누리는 연간 공식 자료입니다. 매칭되지 않은 곳은 과거 기록으로 표시합니다.':'Onnuri uses an annual official file. Unmatched stations retain historical records.',
     '온누리 공식 자료 확인 ↗':'View official Onnuri data ↗',
-    '경유 주유소 찾기':'Find a station on your route','목적지까지 추가 이동시간 비교':'Compare detours to your destination',
+    '가는 길 주유소 찾기':'Find a station on your route','목적지까지 추가 이동시간 비교':'Compare detours to your destination',
     '열기 ＋':'Open ＋','접기 −':'Hide −','출발지':'Start','최종 목적지':'Destination','목적지':'Destination',
     '비워두면 내 위치':'Leave blank for my location','검색':'Search','장소명 또는 도로명주소':'Place name or street address',
     '추가 이동시간 비교':'Compare detours','결제수단':'Payment','결제 수단':'Payment methods','연료':'Fuel',
@@ -94,8 +95,8 @@
     '목적지를 검색해 선택하세요.':'Search for and select a destination.',
     '도로 경로 기반 시험 기능입니다. 실시간 교통·주유시간·주유소 진입 방향은 반영하지 않으며 내비 경로와 다를 수 있습니다. 비교를 누르면 출발지·목적지·후보 좌표가 OSRM 경로 서비스에 전달됩니다.':'Trial road estimates exclude live traffic, refueling time and station entrance direction, and may differ from navigation apps. Compare sends start, destination and candidate coordinates to the OSRM routing service.',
     '경로 수정':'Edit route','주변 주유소 내보내기':'Export nearby stations',
-    '네이버지도·카카오맵 즐겨찾기 일괄 저장용 공개 API는 없어, 가까운 주유소 링크 목록으로 대신 내보냅니다.':'Bulk bookmarks are not supported by the map apps. Export a list of nearby station links instead.',
-    '반경':'Radius','가까운 순':'Nearest first','개수':'Limit','카카오맵':'KakaoMap','네이버지도':'Naver Map',
+    '네이버 지도·카카오맵 즐겨찾기 일괄 저장용 공개 API는 없어, 가까운 주유소 링크 목록으로 대신 내보냅니다.':'Bulk bookmarks are not supported by the map apps. Export a list of nearby station links instead.',
+    '반경':'Radius','가까운 순':'Nearest first','개수':'Limit','카카오맵':'KakaoMap','네이버 지도':'Naver Map',
     '내 위치를 확인하면 가까운 주유소가 표시됩니다.':'Use your location to see nearby stations.',
     '📍 새 주유소 제보':'📍 Report a station','위치 지정':'Choose location','위치가 설정되지 않았습니다':'No location selected',
     '주소 검색 (예: 광주광역시 북구 ...)':'Search an address (e.g. Gwangju Buk-gu…)','📍 지도를 클릭해 위치 지정':'📍 Choose a location on the map',
@@ -116,7 +117,7 @@
     '자유롭게 작성해 주세요...':'Write your comment…','등록하기':'Post','💬 방문자 댓글':'💬 Comments','불러오는 중...':'Loading…','복사됨':'Copied',
     '할인 전 단가':'Unit price before discount','지역화폐 10% 적용 체감가':'Effective price with 10% Local currency discount',
     '내 위치 직선거리':'Straight-line distance from me','내 위치 확인 전':'Location not set',
-    '이 주유소 들러서 목적지로':'Via this station to destination','네이버 내비로 경유':'Navigate via station in Naver','카카오맵 경유':'Via station in KakaoMap',
+    '이 주유소 들러서 목적지로':'Via this station to destination','네이버 내비':'Naver Navi','위치 보기':'Show on map','거의 돌아가지 않아요':'Almost no detour',
     '추가 이동시간 미계산':'Detour not calculated','종류 미확인':'Type unverified','미확인':'Unverified','최근 미확인':'Not recently verified',
     '📍 위치 찾는 중...':'📍 Finding location…','전송 중...':'Sending…','✅ 제보 완료!':'✅ Report submitted!',
     '주유소를 선택하거나 추가 이동시간을 비교하세요.':'Select a station or compare detours.',
@@ -135,7 +136,7 @@
     '조회가 취소되거나 시간이 초과됐습니다. 다시 비교하거나 주유소를 직접 선택하세요.':'Request canceled or timed out. Compare again or select a station directly.',
     '경로 또는 결제수단을 수정한 뒤 다시 비교하세요.':'Edit the route or payment method, then compare again.',
     '조건이 변경됐습니다. 추가 이동시간을 다시 비교하세요.':'Filters changed. Compare detours again.',
-    '네이버 내비 연결은 휴대폰에서 사용하세요. PC에서는 카카오맵 경유 경로를 열 수 있습니다.':'Use Naver navigation on a phone. On desktop, open the KakaoMap route.',
+    '네이버 내비 연결은 휴대폰에서 사용하세요. PC에서는 카카오맵으로 경로를 열 수 있습니다.':'Use Naver navigation on a phone. On desktop, open the KakaoMap route.',
     '모바일 중심으로 디자인을 개편했습니다. 검색·결제 필터·위치·가격 순위를 우선 배치하고, 보조 도구는 더보기로 모았습니다. 지도 위 가림을 줄이고 버튼·입력창·팝업의 크기와 색상을 통일했습니다.':'Redesigned for mobile with search, payment filters, location and price ranking up front. Secondary tools moved to More, with consistent controls and fewer map obstructions.',
     '하단의 예전 버전·날짜·개인 연락처 표시를 제거하고, 오류·누락 신고 및 문의 이메일을 pcwin21@gmail.com으로 통일했습니다.':'Removed the outdated footer and changed the contact email to pcwin21@gmail.com.',
     '모바일의 구별 버튼을 선택형 지역 필터로 줄였습니다. 지역·결제수단·검색 결과를 지도 안에 맞추고, ‘결과 보기’ 버튼과 화면 회전·경유창 전환 시 지도 크기 보정을 추가했습니다.':'Added a compact district selector, automatic result fitting, Show results and map resizing on rotation or route-panel changes.',
@@ -156,14 +157,13 @@
     '새 파일 조회 실패, 이전 자료 유지':'File refresh failed; previous data retained',
     '한국어·영어 전환 버튼을 추가했습니다. 선택한 언어는 다음 방문에도 유지됩니다. 주유소명과 주소는 원문을 유지합니다.':'Added a Korean / English switch with a saved language preference. Station names and addresses remain in the original language.'
   };
-  function translate(value,context) {
+  function translate(value) {
     const raw = String(value), text = raw.trim();
-    // 경유 means diesel for fuel, but a stop on the route launcher.
-    let result = context==='route-stop'&&text==='경유'?'Stops':messages[text];
+    let result = messages[text];
     if (/^지도 표시 \d+곳$/.test(text)) result = text.replace(/^지도 표시 (\d+)곳$/, '$1 mapped stations');
     if (/^(?:추가|주소(?:·업종)?) 확인 대기 \d+건$/.test(text)) result = text.replace(/^(?:추가|주소(?:·업종)?) 확인 대기 (\d+)건$/, '$1 locations awaiting review');
     if (/^공식 온누리 자료 /.test(text)) result = text.replace('공식 온누리 자료 ', 'Official Onnuri source: ');
-    if (/^(전체|찾은 범위) \d+곳$/.test(text)) result=text.replace(/^(전체|찾은 범위) (\d+)곳$/,(_,scope,count)=>`${scope==='전체'?'All matches':'Searched area'}: ${count}`);
+    if (/^(전체|지도 범위) \d+곳$/.test(text)) result=text.replace(/^(전체|지도 범위) (\d+)곳$/,(_,scope,count)=>`${scope==='전체'?'All matches':'Searched area'}: ${count}`);
     if (/^\d+곳 표시$/.test(text)) result=text.replace(/^(\d+)곳 표시$/,'$1 shown');
     if (/^현재 지도 안 \d+곳$/.test(text)) result=text.replace(/^현재 지도 안 (\d+)곳$/,'$1 in current map view');
     if (/^\d{4}-\d{2}-\d{2} 확인$/.test(text)) result='Checked '+text.slice(0,10);
@@ -175,7 +175,10 @@
     if (/^KB국민카드 조회 /.test(text)) result=text.replace('KB국민카드 조회 ','KB Card checked: ');
     if (/^추가 \d+분 미만$/.test(text)) result=text.replace(/^추가 (\d+)분 미만$/,'Detour under $1 min');
     if (/^경로 \d+km 이내$/.test(text)) result=text.replace(/^경로 (\d+)km 이내$/,'Within $1km of route');
-    if (text==='조건 변경')result='Change limits';
+    if (text==='추천 기준')result='Filter by';
+    if (/^약 \d+분 더 걸려요$/.test(text)) result=text.replace(/^약 (\d+)분 더 걸려요$/,'About $1 min longer');
+    if (/^[\d.]+km 추가$/.test(text)) result=text.replace('km 추가','km extra');
+    if (/^경로에서 [\d.]+km$/.test(text)) result=text.replace('경로에서 ','Off route: ');
     if (text==='지류·QR 별도 확인')result='Check paper and QR separately';
     if (result === undefined) {
       if ((text.includes(' / ') || text.includes(' · ')) && !text.startsWith('추가 이동 약 ')) result = text.split(/( \/ | · )/).map(part => /[가-힣]/.test(part) ? translate(part) : part).join('');
@@ -220,7 +223,7 @@
       if (skipped(node) || !node.data.trim()) continue;
       let entry = texts.get(node);
       if (!entry || node.data !== entry.rendered) entry = {source:node.data};
-      entry.rendered = language === 'en' ? translate(entry.source,node.parentElement?.closest('[data-i18n-context]')?.dataset.i18nContext) : entry.source;
+      entry.rendered = language === 'en' ? translate(entry.source) : entry.source;
       if (node.data !== entry.rendered) node.data = entry.rendered;
       texts.set(node,entry);
     }
