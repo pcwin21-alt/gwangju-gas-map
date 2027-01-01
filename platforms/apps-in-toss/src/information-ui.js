@@ -101,6 +101,15 @@
     actions.append(copy);
     host.append(actions, status);
   }
+  // Inside Toss, web links from the route panel need the SDK to leave the mini app.
+  byId('tripPanel').addEventListener('click', event => {
+    const link = event.target.closest('a[target="_blank"]'), open = window.GasToss?.openWebDirections;
+    if (!link || !open) return;
+    event.preventDefault();
+    Promise.resolve().then(() => open(link.href)).catch(() => {
+      byId('tripStatus').textContent = '카카오맵을 열지 못했어요. 주유소 상세에서 주소를 복사해 지도에서 검색해 주세요.';
+    });
+  });
   document.querySelector('.app').append(dialog);
   dialog.addEventListener('close', () => {
     (returnFocus?.isConnected ? returnFocus : byId('searchInput')).focus({preventScroll:true});

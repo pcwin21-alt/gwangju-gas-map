@@ -24,7 +24,6 @@ class PlatformBuild(unittest.TestCase):
         for token in ['X-Master-Key', 'BIN_KEY', 'formspree.io', 'qr.kakaopay.com', 'goatcounter.com', 'gc.zgo.at', 'apps.apple.com']:
             self.assertNotIn(token, self.html)
         self.assertNotIn('navigator.geolocation.getCurrentPosition(', self.html)
-        self.assertNotIn('src="assets/route-planner.js"', self.html)
         self.assertNotIn('src="assets/fuel-ui/journey.js"', self.html)
         self.assertNotIn('externalNavigationEnabled:true', self.html)
 
@@ -61,13 +60,23 @@ class PlatformBuild(unittest.TestCase):
             with patch.object(builder, 'HERE', here):
                 references = builder.copy_assets(self.html, dist)
             self.assertFalse((dist / 'assets' / 'old-trial.js').exists())
-            self.assertFalse((dist / 'assets' / 'route-planner.js').exists())
+            planner = (dist / 'assets' / 'route-planner.js').read_text(encoding='utf-8')
+            self.assertNotIn('core.naverUrl', planner)
+            self.assertIn('core.kakaoUrl', planner)
             self.assertFalse((dist / 'assets' / 'theme.js').exists())
             self.assertIn('assets/information-ui.js', references)
             self.assertTrue((dist / 'assets' / 'information-ui.js').is_file())
             self.assertFalse((dist / 'assets' / 'i18n.js').exists())
             for name in ['Pretendard-Regular.woff2', 'Pretendard-Bold.woff2', 'Pretendard-LICENSE.txt']:
                 self.assertTrue((dist / 'assets' / 'fuel-ui' / 'fonts' / name).is_file())
+
+    def test_route_search_discloses_external_service_before_the_button(self):
+        self.assertLess(self.html.index('toss-route-notice'), self.html.index('id="tripRecommend"'))
+        self.assertNotRegex(self.html, r'#(?:routeModeBtn|tripPanel|tripLauncher)[^{}]*\{display:none!important\}')
+
+    def test_changed_route_links_fail_closed(self):
+        with self.assertRaisesRegex(ValueError, 'Route link contract changed'):
+            builder.prepare_route('function routeActions(){}')
 
     def test_unknown_startup_contract_fails_closed(self):
         changed = self.source.replace('// 반응 패널 (정보 UI에서 제외)', '// startup changed')

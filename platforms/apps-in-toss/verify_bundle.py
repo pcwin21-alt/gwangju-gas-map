@@ -44,9 +44,14 @@ def audit():
     for name in ['Pretendard-Regular.woff2', 'Pretendard-Bold.woff2', 'Pretendard-LICENSE.txt']:
         assert 'assets/fuel-ui/fonts/' + name in sources, f'Missing nested font or license: {name}'
     passed('nested_fonts_and_license_packaged', True)
-    excluded = ['route-core.js', 'route-map.js', 'route-planner.js', 'route-window.js', 'theme.js', 'fuel-ui/journey.js', 'fuel-journey-core.js']
+    excluded = ['theme.js', 'fuel-ui/journey.js', 'fuel-journey-core.js']
     assert all('assets/' + name not in sources for name in excluded)
     passed('excluded_trial_scripts_absent', len(excluded))
+    planner = sources['assets/route-planner.js'].decode('utf-8')
+    assert all('assets/' + name in sources for name in ['route-core.js', 'route-map.js', 'route-window.js'])
+    assert 'core.naverUrl' not in planner and 'core.kakaoUrl' in planner
+    assert 'toss-route-notice' in html and 'OSRM' in html and 'openstreetmap.org/copyright' in html
+    passed('route_search_has_data_notice_attribution_and_web_link', True)
     for token in ['X-Master-Key', 'BIN_KEY', 'formspree.io', 'qr.kakaopay.com', 'goatcounter.com', 'gc.zgo.at', 'apps.apple.com', 'navigator.geolocation.getCurrentPosition']:
         assert token not in html, f'Legacy integration in HTML: {token}'
     passed('legacy_endpoints_and_browser_gps_removed', True)

@@ -1,7 +1,7 @@
 """Prepare an information-only Toss test build without changing the public website.
 
-Exclude legacy donation/report/reaction/analytics code and trial routing before
-packaging. Domain permissions and actual Toss runtime behavior still need testing.
+Exclude legacy donation/report/reaction/analytics code before packaging. The stop-on-the-way
+search is included with a visible notice about the external road-estimate service. Domain permissions and actual Toss runtime behavior still need testing.
 """
 import hashlib
 import json
@@ -33,7 +33,7 @@ def prepare(html):
     a = html.index('// 반응 패널')
     b = html.index('</script>', a)
     html = html[:a] + html[b:]
-    for name in ['route-core', 'route-map', 'route-planner', 'route-window', 'theme', 'fuel-journey-core', 'fuel-ui/journey']:
+    for name in ['theme', 'fuel-journey-core', 'fuel-ui/journey']:
         html = html.replace(f'<script src="assets/{name}.js"></script>', '')
     html = re.sub(r'<script>window.GasJourneyConfig=.*?</script>', '', html, count=1)
     html = html.replace('navigator.geolocation.getCurrentPosition(', 'window.GasToss.getCurrentPosition(')
@@ -54,7 +54,7 @@ def prepare(html):
     if count != 1:
         raise ValueError('Shared search tools missing; menu cannot be exposed.')
     style = '''<style>
-      .header,.theme-picker,#routeModeBtn,#tripLauncher,#tripPanel,.station-via,.info-overlay .route-actions,
+      .header,.theme-picker,.info-overlay .route-actions,
       #coffeeBtn,#coffeeModal,#reportTriggerBtn,#reportPanel,#reportBanner,
       #reactFloatBtn,#reactPanel,.react-banner,.react-footer,.header-stats,
       #nearbyBtn,.tools-contact,#fuelJourney,#journeyRestore {display:none!important}
@@ -62,12 +62,19 @@ def prepare(html):
     html = html.replace('</head>', style + '\n<link rel="stylesheet" href="assets/information-ui.css">\n</head>')
     html = html.replace('<script src="assets/nationwide-ui.js"></script>', '<script src="assets/information-ui.js"></script>\n<script src="assets/nationwide-ui.js"></script>\n<script src="assets/information-prices.js"></script>')
     html = html.replace('</body>', '<script type="module" src="assets/toss-adapter.js"></script>\n</body>')
+    # Say what leaves the device before the traveler starts a search, not inside a folded panel.
+    button = '<button class="trip-primary" id="tripRecommend" type="submit">목적지 검색</button>'
+    if html.count(button) != 1:
+        raise ValueError('Trip form contract changed; the data notice cannot be placed.')
+    html = html.replace(button, '<p class="trip-note toss-route-notice">주유소를 찾으면 출발지·목적지와 후보 주유소의 좌표가 '
+        '외부 경로 계산 서비스(OSRM)에 전달돼요. 내 위치를 쓰고 싶지 않으면 출발지를 직접 검색하세요.</p>\n        ' + button)
     # Help must describe only actions included in this candidate.
     html = re.sub(r'<div class="help-item">[\s\S]*?</div>', lambda m: '' if any(term in m[0] for term in ['경유 주유소 찾기', '<b>길찾기</b>', '<b>주변 내보내기</b>']) else m[0], html)
     help_title = '<div class="help-section-title">주요 기능</div>'
     html = html.replace(help_title, help_title + '\n'
         '        <div class="help-item"><b>카카오맵 길찾기</b>로 도착지를 바로 넣고, <b>네이버지도에서 보기</b>로 위치를 열 수 있어요. '
-        '<b>지도에서 보기</b>로 위치를 확인하거나 <b>주소 복사</b>로 원하는 지도에서 검색할 수 있어요.</div>')
+        '<b>지도에서 보기</b>로 위치를 확인하거나 <b>주소 복사</b>로 원하는 지도에서 검색할 수 있어요.</div>\n'
+        '        <div class="help-item"><b>가는 길</b>에서 목적지를 고르면 들르기 좋은 주유소를 비교해요. 예상치이며 실시간 교통은 반영하지 않아요.</div>')
     html = re.sub(r'<div class="help-section">\s*<div class="help-section-title">누락·오류 제보</div>[\s\S]*?(?=<div class="help-section">)', '', html, count=1)
     html = html.replace('가격 순위·언어·사용법·제보 등 보조 기능', '가격 순위·언어·사용법 등 보조 기능')
     html = html.replace('가격 순위·언어·사용법 등 보조 기능', '가격 순위·사용법 등 보조 기능')
@@ -97,6 +104,15 @@ def prepare_results(js):
     return js.replace('목록에서 주소와 길찾기를 확인하세요.', '목록에서 주유소 정보를 확인하세요.')
 
 
+def prepare_route(js):
+    """Keep the web route link; the nmap:// app scheme is unverified inside Toss."""
+    js, count = re.subn(r"    const naver=document\.createElement\('a'\);[\s\S]*?\n    \}\);\n(?=    const kakao=)", '', js, count=1)
+    if count != 1 or js.count("kakao.className='trip-link trip-secondary';kakao.textContent='카카오맵'") != 1 or js.count('actions.append(naver,kakao)') != 1:
+        raise ValueError('Route link contract changed; review navigation inside Toss.')
+    js = js.replace("kakao.className='trip-link trip-secondary';kakao.textContent='카카오맵'", "kakao.className='trip-link trip-primary';kakao.textContent='카카오맵 길찾기'")
+    return js.replace('actions.append(naver,kakao)', 'actions.append(kakao)')
+
+
 def copy_assets(html, dist):
     """Package only referenced assets; old trial scripts must not survive rebuilds."""
     dist = dist.resolve()
@@ -119,6 +135,8 @@ def copy_assets(html, dist):
         source = HERE / 'src' / target.name if target.name.startswith('information-') else ROOT / relative
         if relative == 'assets/nationwide-ui.js':
             target.write_text(prepare_results(source.read_text(encoding='utf-8')), encoding='utf-8')
+        elif relative == 'assets/route-planner.js':
+            target.write_text(prepare_route(source.read_text(encoding='utf-8')), encoding='utf-8')
         elif relative == 'assets/onnuri-policy-data.js':
             target.write_text(platform_script(source.read_text(encoding='utf-8')), encoding='utf-8')
         elif relative == 'assets/ux-fixes.js':
@@ -183,7 +201,7 @@ def main():
         'buildInputs': hashes, 'assetVersion': version,
         'sharedPalette': {'path': 'assets/theme.css', 'sha256': hashlib.sha256((dist / 'assets/theme.css').read_bytes()).hexdigest()},
         'sourceHtmlSha256': hashlib.sha256(source.encode('utf-8')).hexdigest(),
-        'excluded': ['donations', 'legacy_reporting', 'legacy_reactions', 'legacy_analytics', 'trial_routing', 'external_navigation_actions'],
+        'excluded': ['donations', 'legacy_reporting', 'legacy_reactions', 'legacy_analytics', 'external_navigation_app_schemes'],
     }, ensure_ascii=False, indent=2), encoding='utf-8')
     print('Prepared Toss information-only candidate; 5 embedded datasets preserved.')
 
