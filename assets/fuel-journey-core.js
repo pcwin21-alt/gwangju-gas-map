@@ -14,15 +14,21 @@
   }
   function links(station,appname){
     if(!point(station)||station.route_eligible!==true)throw new Error('길안내에 사용할 위치를 확인하지 못했어요.');
-    return {kakao:'https://map.kakao.com/link/to/'+encodeURIComponent(station.name)+','+station.lat+','+station.lng,
-      naver:'nmap://route/car?'+new URLSearchParams({dlat:station.lat,dlng:station.lng,dname:station.name,appname})};
+    return {kakao:'https://map.kakao.com/link/map/'+encodeURIComponent(station.name)+','+station.lat+','+station.lng,
+      naver:naverPlaceUrl(station,appname)};
+  }
+  // 네이버지도 앱의 공식 장소 표시 주소. Android는 앱이 없을 때 열 웹 주소를 함께 받는다.
+  function naverPlaceUrl(station,appname,androidFallback){
+    if(!point(station))throw new Error('주유소 위치를 확인하지 못했어요.');
+    const place='place?lat='+station.lat+'&lng='+station.lng+'&name='+encodeURIComponent(station.name)+'&appname='+encodeURIComponent(appname);
+    return androidFallback?'intent://'+place+'#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url='+encodeURIComponent(androidFallback)+';end':'nmap://'+place;
   }
   function addedSeconds(base,via){
     route(base);route(via);
     if(base.provider!==via.provider||base.fixture!==via.fixture||via.seconds<base.seconds)return null;
     return via.seconds-base.seconds;
   }
-  const api={point,request,route,links,addedSeconds};
+  const api={point,request,route,links,naverPlaceUrl,addedSeconds};
   if(typeof module==='object'&&module.exports)module.exports=api;
   root.GasFuelJourneyCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

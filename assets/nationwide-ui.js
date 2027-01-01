@@ -49,7 +49,7 @@
   }
   function stationRow(row) {
     const station=row.item.station,node=document.createElement(hasMap?'button':'a');
-    if(hasMap)node.type='button';else{node.href='https://map.kakao.com/link/search/'+encodeURIComponent(station.name+' '+station.address);node.target='_blank';node.rel='noopener';}
+    if(hasMap)node.type='button';else{node.href='https://map.kakao.com/link/'+(Number.isFinite(station.lat)&&Number.isFinite(station.lng)?'map/'+encodeURIComponent(station.name)+','+station.lat+','+station.lng:'search/'+encodeURIComponent(station.name));node.target='_blank';node.rel='noopener';}
     node.className='station-list-row';node.dataset.stationId=station.id;
     const name=text('strong',station.name);name.dataset.noI18n='';
     const address=text('span',station.address||'상세주소 미확인','station-address');address.dataset.noI18n='';

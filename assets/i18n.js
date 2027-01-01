@@ -179,7 +179,7 @@
     if (text==='지류·QR 별도 확인')result='Check paper and QR separately';
     if (result === undefined) {
       if ((text.includes(' / ') || text.includes(' · ')) && !text.startsWith('추가 이동 약 ')) result = text.split(/( \/ | · )/).map(part => /[가-힣]/.test(part) ? translate(part) : part).join('');
-      else if (/^\d+(곳|개)$/.test(text)) result = text.replace(/(곳|개)$/, Number.parseInt(text,10) === 1 ? ' station' : ' stations');
+      else if (/^[\d,]+(곳|개)$/.test(text)) result = text.replace(/(곳|개)$/, Number.parseInt(text.replaceAll(',',''),10) === 1 ? ' station' : ' stations');
       else if (/^[\d,.]+원\/L$/.test(text)) result = 'KRW '+text.replace('원/L','/L');
       else if (/^선택됨: /.test(text)) result = text.replace('선택됨: ', 'Selected: ');
       else if (/^추가 이동 약 \d+분 · [\d.]+km$/.test(text)) result = text.replace('추가 이동 약 ','Approx. detour: ').replace('분',' min');
