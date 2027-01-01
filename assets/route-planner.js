@@ -77,7 +77,7 @@
     byId('tripRefresh').hidden=true;
     syncCriterion();
     if(complete)byId('tripCriteria').open=false;
-    byId('tripRouteSummary').textContent=start.name+' → '+destination.name+(lastRoute?` · 약 ${Math.ceil(lastRoute.seconds/60)}분 · ${(lastRoute.meters/1000).toFixed(1)}km`:'');
+    byId('tripRouteSummary').textContent=start.name+' → '+destination.name+(lastRoute?(lastRoute.straight?` · 직선거리 ${(lastRoute.meters/1000).toFixed(1)}km`:` · 약 ${Math.ceil(lastRoute.seconds/60)}분 · ${(lastRoute.meters/1000).toFixed(1)}km`):'');
   }
   function routeActions(station) {
     const actions=document.createElement('div');actions.className='trip-actions';
@@ -91,10 +91,11 @@
     kakao.href=core.kakaoUrl(start,station,destination);kakao.target='_blank';kakao.rel='noopener';
     actions.append(naver,kakao);return actions;
   }
-  function showStation(station, estimate, index) {
+  function showStation(station, estimate, index, best=false) {
     const card=document.createElement('article');card.className='trip-result';
     const title=document.createElement('h3');title.textContent=(index?`${index}. `:'')+station.name;card.append(title);
-    const seconds=estimate?Math.floor(estimate.addedSeconds):0;
+    if(best){const badge=document.createElement('p');badge.className='trip-best';badge.textContent='가장 적게 돌아가요';card.append(badge);}
+    const seconds=Number.isFinite(estimate?.addedSeconds)?Math.floor(estimate.addedSeconds):0;
     const added=seconds<60?`${seconds}초`:`${Math.floor(seconds/60)}분 ${seconds%60}초`;
     for(const value of [station.address,methods(station)]){
       const p=document.createElement('p');p.textContent=value;card.append(p);
@@ -110,12 +111,35 @@
       card.append(block);
     }
     const travel=document.createElement('p');travel.className='trip-travel';
-    travel.textContent=estimate ? `추가 이동 약 ${added} · ${(estimate.addedMeters/1000).toFixed(1)}km${Number.isFinite(estimate.routeKm)?` · 경로에서 ${estimate.routeKm.toFixed(1)}km`:''}` : '추가 이동시간 미계산';card.append(travel);
+    travel.textContent=estimate?.straight ? `직선거리 기준 약 ${(estimate.addedMeters/1000).toFixed(1)}km 더 이동 · 시간은 계산하지 못했어요` : estimate ? `추가 이동 약 ${added} · ${(estimate.addedMeters/1000).toFixed(1)}km${Number.isFinite(estimate.routeKm)?` · 경로에서 ${estimate.routeKm.toFixed(1)}km`:''}` : '추가 이동시간 미계산';card.append(travel);
     const info=document.createElement('p');info.className='trip-note';
     info.textContent=GasMerchantDisplay.verificationText(station);card.append(info);
     const actions=routeActions(station);
     if(index){const focus=document.createElement('button');focus.type='button';focus.textContent='지도에서 보기';focus.addEventListener('click',()=>{window.GasTripWindow?.minimize();window.GasRouteMap?.focus(station.id);});actions.append(focus);}
     card.append(actions);return card;
+  }
+  const zoneLabels={start:'출발지 근처',way:'가는 길',end:'목적지 근처'};
+  function zoneHeading(zone,count) {
+    const heading=document.createElement('h3');heading.className='trip-zone';heading.textContent=`${zoneLabels[zone]} ${count}곳`;return heading;
+  }
+  function showMatches(rows,compared,mode,limit,straight) {
+    for(const row of rows)row.zone=core.routeZone(row.station,start,destination,lastRoute.meters);
+    if(straight){const seen={};rows=rows.filter(row=>(seen[row.zone]=(seen[row.zone]||0)+1)<=5);}
+    const grouped=core.groupByZone(rows),pinned=core.pinnedIds(grouped);let zone='';
+    const best=rows.length?rows.reduce((a,b)=>(straight?b.addedMeters<a.addedMeters:b.addedSeconds<a.addedSeconds)?b:a):null;
+    grouped.forEach((row,i)=>{
+      if(row.zone!==zone){zone=row.zone;results.append(zoneHeading(zone,grouped.filter(r=>r.zone===zone).length));}
+      results.append(showStation(row.station,row,i+1,row===best));
+    });
+    window.GasRouteMap?.show(lastRoute,start,destination,grouped.map(row=>row.station),pinned);finishResults(true);
+    const notice=straight?'도로 경로를 불러오지 못해 직선거리 기준으로 골랐어요. ':'';
+    if(straight)byId('tripRefresh').hidden=false;
+    if(!rows.length){say(notice+'조건에 맞는 주유소가 없습니다. 거리나 추가 이동시간을 늘려 다시 적용하세요.');return;}
+    const rule=mode==='distance'?`경로에서 ${limit}km 이내`:straight?`직선으로 ${limit/2}km 미만 추가, 구분별 5곳까지`:`추가 ${limit}분 미만, 경로 10km 이내 조사`;
+    say(`${notice}추천 ${rows.length}곳 · 가장 적게 돌아가는 곳은 ${grouped.indexOf(best)+1}번 ${best.station.name}`);
+    const basis=document.createElement('p');basis.className='trip-note trip-basis';
+    basis.textContent=`${compared}곳 비교 · ${rule}.${rows.length>pinned.length?' 지도에는 구분별 상위 2곳만 표시해요.':''} 실시간 교통과 주유시간은 빠져 있어요.`;
+    results.append(basis);
   }
   async function requireStart() {
     if(start) return;
@@ -141,9 +165,18 @@
     await new Promise(resolve=>setTimeout(resolve,Math.max(0,1100-(Date.now()-lastRequest))));
     if(signal.aborted) throw new DOMException('취소됨','AbortError');
     lastRequest=Date.now();
-    const response=await fetch(url,{signal});
-    if(!response.ok) throw new Error('도로 경로 조회가 지연되고 있습니다. 잠시 후 다시 시도하거나 주유소를 직접 선택하세요.');
-    const data=await response.json();
+    // 서비스 장애(연결 실패·응답 지연·한도 초과)만 예비 계산으로 넘기고, '경로 없음'은 그대로 알린다.
+    const attempt=new AbortController(),stop=()=>attempt.abort(),timer=setTimeout(stop,12000);
+    signal.addEventListener('abort',stop,{once:true});
+    let data;
+    try {
+      const response=await fetch(url,{signal:attempt.signal});
+      if(!response.ok&&response.status!==400)throw new Error('응답 오류');
+      data=await response.json();
+    } catch(e) {
+      if(signal.aborted)throw new DOMException('취소됨','AbortError');
+      throw Object.assign(new Error('도로 경로 서비스에 연결하지 못했습니다.'),{unavailable:true});
+    } finally {clearTimeout(timer);signal.removeEventListener('abort',stop);}
     if(data.code!=='Ok') throw new Error('자동차 경로를 찾지 못했습니다. 출발지·목적지를 확인하세요.');
     if(cache.size>20)cache.clear();cache.set(url,data);return data;
   }
@@ -168,25 +201,30 @@
         if(core.distance(start,destination)<.1)throw new Error('출발지와 목적지가 너무 가깝습니다.');
         const coordinates=[start,destination].map(p=>`${p.lng.toFixed(6)},${p.lat.toFixed(6)}`).join(';');
         say('예상 자동차 경로를 불러오는 중…');
-        const routeData=await fetchRoad(`https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson&steps=false`,active.signal);
+        let routeData=null;
+        try{routeData=await fetchRoad(`https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson&steps=false`,active.signal);}
+        catch(e){if(!e.unavailable)throw e;}
         if(token!==generation)return;
-        lastRoute=core.roadRoute(routeData);window.GasRouteMap?.show(lastRoute,start,destination);finishResults();
+        lastRoute=routeData?core.roadRoute(routeData):core.straightRoute(start,destination);window.GasRouteMap?.show(lastRoute,start,destination);finishResults();
         const mode=byId('tripCriterion').value,limit=Number(byId('tripLimit').value);
         const candidates=core.shortlist(STATIONS,start,destination,byId('tripPayment').value,byId('tripMethod').value,byId('tripFuel').value,{coordinates:lastRoute.coordinates,radiusKm:mode==='distance'?limit:10});
         if(!candidates.length){finishResults(true);say('이 경로 주변에 조건에 맞는 주유소가 없습니다. 거리·결제수단을 변경하세요.');return;}
-        const ranked=[];
-        for(let offset=0;offset<candidates.length;offset+=24) {
+        const ranked=[];let straight=Boolean(lastRoute.straight);
+        for(let offset=0;!straight&&offset<candidates.length;offset+=24) {
           say(`경로 주변 ${candidates.length}곳의 추가 이동시간 비교 중… (${offset}/${candidates.length})`);
           const batch=candidates.slice(offset,offset+24),points=[start,destination,...batch];
           const coords=points.map(p=>`${p.lng.toFixed(6)},${p.lat.toFixed(6)}`).join(';');
-          const matrix=await fetchRoad(`https://router.project-osrm.org/table/v1/driving/${coords}?annotations=duration,distance`,active.signal);
+          let matrix;
+          try{matrix=await fetchRoad(`https://router.project-osrm.org/table/v1/driving/${coords}?annotations=duration,distance`,active.signal);}
+          catch(e){if(!e.unavailable)throw e;straight=true;break;}
           if(token!==generation)return;
           ranked.push(...core.rankMatrix(matrix,batch).map(row=>({...row,routeKm:core.distanceToRoute(row.station,lastRoute.coordinates)})));
         }
-        const matched=ranked.filter(row=>core.matchesRecommendation(row,mode,limit)).sort((a,b)=>mode==='distance'?a.routeKm-b.routeKm||a.addedSeconds-b.addedSeconds:a.addedSeconds-b.addedSeconds||a.addedMeters-b.addedMeters);
-        matched.forEach((row,i)=>results.append(showStation(row.station,row,i+1)));
-        window.GasRouteMap?.show(lastRoute,start,destination,matched.map(row=>row.station));finishResults(true);
-        say(matched.length?`추천 ${matched.length}곳 · ${candidates.length}곳 비교 · ${mode==='distance'?`경로에서 ${limit}km 이내`:`추가 ${limit}분 미만 (경로 10km 이내 조사)`}${matched.length>5?' · 지도 상위 5곳, 전체는 목록에서 확인':''} · 교통·주유시간 제외.`:'조건에 맞는 주유소가 없습니다. 거리나 추가 이동시간을 늘려 다시 적용하세요.');
+        if(token!==generation)return;
+        const rows=straight?core.rankStraight(candidates,start,destination,lastRoute.coordinates):ranked;
+        const matched=rows.filter(row=>straight?core.matchesStraight(row,mode,limit):core.matchesRecommendation(row,mode,limit))
+          .sort((a,b)=>(mode==='distance'?a.routeKm-b.routeKm:0)||(straight?0:a.addedSeconds-b.addedSeconds)||a.addedMeters-b.addedMeters);
+        showMatches(matched,candidates.length,mode,limit,straight);
       } finally {clearTimeout(deadline);}
     } catch(e) { if(requestToken!==null&&requestToken!==generation)return;if(lastRoute)byId('tripRefresh').hidden=false;if (!start) byId('tripSettings').open=true;if(e.name==='AbortError')say('조회가 취소되거나 시간이 초과됐습니다. 다시 비교하거나 주유소를 직접 선택하세요.');else say(e.message); }
     finally {if(requestToken===null||requestToken===generation){button.disabled=false;byId('tripRefresh').disabled=false;}}

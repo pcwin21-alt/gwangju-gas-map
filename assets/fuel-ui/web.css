@@ -1,8 +1,53 @@
 /* Public web variant of the approved v2. Theme selection stays in More. */
-#fuelDesignApp .header,#fuelDesignApp :is(#routeModeBtn,#tripLauncher,#tripPanel,.station-via,.info-overlay .route-actions){display:none!important}
+#fuelDesignApp .header,#fuelDesignApp .info-overlay .route-actions{display:none!important}
 #fuelDesignApp :is(#coffeeBtn,#coffeeModal,#reportTriggerBtn,#reportPanel,#reportBanner,#reactFloatBtn,#reactPanel,.react-banner,.react-footer,.header-stats,#nearbyBtn){display:none!important}
 #fuelDesignApp .controls:has(#reviewExtraFilters:not([hidden])){grid-template-rows:auto auto auto}
 #fuelJourney[data-route-available="false"] :is(.journey-origin,#journeySearch,#journeyChoices,#journeyDestinationOptions,.journey-primary,.journey-route-note,#journeyNavigate){display:none!important}
 #fuelJourney[data-route-available="false"] .journey-apps{margin-top:16px}
 #fuelDesignApp .tools-actions .theme-picker{display:flex;align-items:center;justify-content:space-between;gap:16px}
 #fuelDesignApp .header-title{color:var(--fuel-primary)}
+/* 가는 길(경유 주유소) — 공개 웹 전용. 토스 묶음은 자체 규칙으로 숨긴다. */
+#fuelDesignApp .controls{grid-template-columns:auto auto auto auto minmax(0,1fr)}
+#fuelDesignApp .search-box{grid-column:1/5}
+#fuelDesignApp :is(#toolsOpenBtn,.count-badge){grid-column:5}
+#fuelDesignApp #toolsOpenBtn{justify-self:end}
+#fuelDesignApp #routeModeBtn{grid-column:4;grid-row:2;justify-self:start;width:auto;min-height:44px;padding:8px 12px;border:1px solid var(--fuel-line);border-radius:999px;background:var(--fuel-panel);color:var(--fuel-ink);font-size:.875rem;font-weight:400;line-height:1.5;white-space:nowrap}
+#fuelDesignApp #routeModeBtn[aria-pressed="true"]{background:var(--fuel-selection);border-color:var(--fuel-primary);color:var(--fuel-primary);font-weight:700}
+#fuelDesignApp #tripPanel{z-index:210;padding:16px;border:1px solid var(--fuel-line);border-radius:var(--fuel-radius-sheet);box-shadow:var(--fuel-sheet-shadow)}
+#fuelDesignApp #tripPanel :is(button,.trip-link,input,select){min-height:44px;border:1px solid var(--fuel-control-line);border-radius:12px;background:var(--fuel-panel);color:var(--fuel-ink)}
+#fuelDesignApp #tripPanel .trip-primary{background:var(--fuel-primary);border-color:var(--fuel-primary);color:var(--fuel-on-primary)}
+#fuelDesignApp #tripPanel .trip-result{padding:16px 0;background:transparent;border:0;border-top:1px solid var(--fuel-line);border-radius:0}
+#fuelDesignApp .trip-map-pin{background:var(--fuel-primary);color:var(--fuel-on-primary)}
+#fuelDesignApp .trip-launcher{border-radius:16px;background:var(--fuel-primary);color:var(--fuel-on-primary)}
+#fuelDesignApp .trip-launcher-count{background:var(--fuel-panel);color:var(--fuel-primary);border:1px solid var(--fuel-primary)}
+#fuelDesignApp .station-via{width:100%;min-height:48px;margin-top:8px;border:1px solid var(--fuel-primary);border-radius:12px;background:var(--fuel-panel);color:var(--fuel-primary);font:700 1rem var(--fuel-font)}
+@media(max-width:430px){
+  #fuelDesignApp .controls{gap:8px 6px}
+  #fuelDesignApp :is(#regionOpen,#filtersToggle,#nearbyModeBtn,#routeModeBtn){padding-inline:10px}
+  #fuelDesignApp .search-box{grid-column:1/4}
+  #fuelDesignApp #toolsOpenBtn{grid-column:4/6}
+  #fuelDesignApp .count-badge{grid-column:1/-1;grid-row:3}
+}
+/* 칩 옆에 들어갈 폭이 되면 개수를 같은 줄에 둬 지도를 넓게 쓴다. */
+@media(min-width:375px) and (max-width:430px){
+  html[lang="ko"]:not([data-review-text="large"]) #fuelDesignApp .controls{gap:8px 4px}
+  html[lang="ko"]:not([data-review-text="large"]) #fuelDesignApp :is(#regionOpen,#filtersToggle,#nearbyModeBtn,#routeModeBtn){padding-inline:8px}
+  html[lang="ko"]:not([data-review-text="large"]) #fuelDesignApp .count-badge{grid-column:5;grid-row:2;font-size:.8125rem;white-space:nowrap}
+}
+@media(max-width:430px){
+  #fuelDesignApp #reviewExtraFilters{grid-row:4}
+}
+@media(max-width:700px){#fuelDesignApp:has(#tripPanel[open]) .controls{display:none}}
+/* 배포 전 UX 점검(2027-01-01): 결과 먼저, 강조 버튼은 하나, 숫자는 같은 폭으로. */
+.sr-title{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#fuelDesignApp :is(.count-badge,.trip-travel,.trip-prices,#tripRouteSummary,.trip-map-pin,.fuel-map-pin){font-variant-numeric:tabular-nums}
+#fuelDesignApp :is(#policyOpen,#regionalBenefitsOpen) .policy-info{font-size:12px}
+#fuelDesignApp .trip-attribution a{color:inherit;text-decoration:underline}
+#fuelDesignApp #tripPanel:not(.has-results) .trip-attribution{display:none}
+#fuelDesignApp #tripPanel.has-results .trip-window-settings{display:none}
+#fuelDesignApp #tripPanel.has-results .trip-disclosure{display:block}
+#fuelDesignApp #tripPanel .trip-disclosure>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--fuel-muted)}
+#fuelDesignApp #tripPanel .trip-status{margin:4px 0 8px}
+#fuelDesignApp #tripPanel .trip-best{display:inline-block;padding:2px 8px;border-radius:8px;background:var(--fuel-selection);color:var(--fuel-primary);font-weight:700;font-size:.875rem}
+#fuelDesignApp #tripPanel .trip-basis{padding-top:12px;border-top:1px solid var(--fuel-line)}
+html:root #fuelDesignApp #stationDetails .info-overlay .station-via{border:1px solid var(--fuel-primary);background:var(--fuel-panel);color:var(--fuel-primary)}

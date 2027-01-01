@@ -113,6 +113,18 @@ def coords(lat, lng):
         pass
     return None, None
 
+def apply_location_corrections(stations, rows=None):
+    """Replace only the known-wrong source coordinate while its address is unchanged."""
+    if rows is None:
+        rows = json.loads((ROOT/'config/location-corrections.json').read_text(encoding='utf-8'))['rows']
+    by_id = {row['station_id']: row for row in rows}
+    for station in stations:
+        row = by_id.get(station['id'])
+        if (row and road_key(station.get('address')) == row['road_key'] and
+                distance(station, {'lat': row['source_lat'], 'lng': row['source_lng']}) < 20):
+            station['lat'], station['lng'] = row['lat'], row['lng']
+    return stations
+
 def merge(sangsaeng, onnuri, old, checked):
     result, review = [], []
     for row in sangsaeng:
@@ -334,6 +346,7 @@ def main():
         sync_map(old, status)
         raise
     stations, review = merge(live, historical, old, checked)
+    apply_location_corrections(stations)
     review.extend(official_review)
     review = resolve_pending_regions(review, load('market_region_evidence.json', {}).get('rows', []))
     review = annotate_pending(review, load('pending_identity_evidence.json', {}).get('rows', []))

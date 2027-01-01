@@ -52,3 +52,5 @@ button.trip-map-pin {cursor:pointer;min-width:44px;min-height:44px;}
 .trip-panel.has-results .trip-body {max-height:44vh;}
 .trip-panel.has-results .trip-disclosure {display:none;}
 .map-area.trip-route-active .national-results {display:none;}
+
+.trip-results .trip-zone {grid-column:1/-1;margin:16px 0 0;font-size:16px;line-height:1.5;font-weight:700;}

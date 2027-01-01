@@ -25,7 +25,7 @@ function setup(options={}) {
     window:{GasRouteMap:{clear(){draws.push(null);},show(...args){draws.push(args);},fit(){}}}, MERCHANT_STATUS:{}, STATIONS:options.stations||[], PRICES:{},
     GasMerchantDisplay:require('../assets/merchant-display.js'),
     navigator:{userAgent:''},location:{hostname:'example.test'},Date:{now:()=>now+=2000},setTimeout,clearTimeout,AbortController,DOMException,
-    fetch:async url=>{roads.push(url);return {ok:true,json:async()=>options.road?options.road(url):{code:'Error'}};},
+    fetch:async url=>{roads.push(url);if(options.down?.(url))return {ok:false,status:503};return {ok:true,json:async()=>options.road?options.road(url):{code:'Error'}};},
     kakao:{maps:{services:{Status:{OK:'OK'},Places:class{keywordSearch(q,cb){lookups.push({q,cb});}}}}},
     locateUser:()=>new Promise((resolve,reject)=>gps.push({resolve,reject}))};
   vm.runInNewContext(fs.readFileSync('assets/route-planner.js','utf8'),sandbox);
@@ -91,7 +91,7 @@ test('selected endpoints automatically draw the road and list only stations stri
  await f.selectStart();assert.equal(f.roads.length,0);await f.selectDestination();
  assert.equal(f.gps.length,0);assert.equal(f.roads.length,2);assert.ok(f.roads[0].includes('/route/'));
  assert.equal(f.draws.filter(Boolean).at(-1)[3][0].id,'one');
- assert.equal(f.el('tripResults').children.length,1);assert.match(f.el('tripStatus').textContent,/推薦|추천 1곳/);
+ assert.deepEqual(f.el('tripResults').children.map(c=>c.className),['trip-zone','trip-result','trip-note trip-basis']);assert.equal(f.el('tripResults').children[0].textContent,'가는 길 1곳');assert.match(f.el('tripStatus').textContent,/추천 1곳 · 가장 적게 돌아가는 곳은 1번 경로 주유소/);
  assert.match(f.el('tripRouteSummary').textContent,/광주송정역.*목포역.*5.0km/);
  await f.el('tripClear').emit('click');assert.equal(f.draws.at(-1),null);assert.equal(f.el('tripResults').children.length,0);
 });
@@ -125,4 +125,38 @@ test('a station chosen before the destination is remembered through manual endpo
  await f.selectDestination();assert.equal(f.el('tripRecommend').textContent,'이 주유소로 경유 연결');
  await f.selectStart();assert.equal(f.roads.length,0);assert.equal(f.el('tripResults').children.length,1);assert.match(f.el('tripStatus').textContent,/선택한 주유소/);
  await f.el('tripClear').emit('click');assert.equal(f.el('tripRecommend').textContent,'경유 주유소 찾기');
+});
+
+const zoneStations=[['way','가는 길 주유소',34.97,126.59],['end','목적지 주유소',34.795,126.39],['start','출발 주유소',35.135,126.787]]
+ .map(([id,name,lat,lng])=>({id,name,lat,lng,payment_types:['onnuri'],fuel_kind:'liquid',route_eligible:true}));
+const headings=f=>f.el('tripResults').children.filter(c=>c.className==='trip-zone').map(c=>c.textContent);
+test('road service outage falls back to labelled straight-line picks in three groups without invented times',async()=>{
+ const f=setup({stations:zoneStations,down:()=>true});await f.selectStart();await f.selectDestination();
+ assert.equal(f.roads.length,1);
+ assert.deepEqual(headings(f),['출발지 근처 1곳','가는 길 1곳','목적지 근처 1곳']);
+ const drawn=f.draws.filter(Boolean).at(-1);
+ assert.equal(drawn[0].straight,true);assert.deepEqual(Array.from(drawn[3],s=>s.id),['start','way','end']);assert.equal(drawn[4].length,3);
+ assert.match(f.el('tripStatus').textContent,/직선거리 기준/);assert.doesNotMatch(f.el('tripRouteSummary').textContent,/분/);
+ const travel=f.el('tripResults').children[1].children.find(c=>c.className==='trip-travel').textContent;
+ assert.match(travel,/직선거리 기준/);assert.doesNotMatch(travel,/NaN|초/);
+ assert.equal(f.el('tripRefresh').hidden,false);assert.equal(f.el('tripRecommend').disabled,false);
+});
+test('when only the comparison fails, the real road stays and picks are labelled as straight-line',async()=>{
+ const road={code:'Ok',routes:[{duration:3600,distance:60000,geometry:{type:'LineString',coordinates:[[126.791,35.138],[126.59,34.97],[126.386,34.791]]}}]};
+ const f=setup({stations:zoneStations,road:()=>road,down:url=>url.includes('/table/')});await f.selectStart();await f.selectDestination();
+ assert.equal(f.draws.filter(Boolean).at(-1)[0].straight,undefined);assert.equal(headings(f).length,3);
+ assert.match(f.el('tripStatus').textContent,/직선거리 기준/);assert.match(f.el('tripRouteSummary').textContent,/약 60분/);
+});
+test('an answer of "no road" is reported, not replaced by a straight line',async()=>{
+ const f=setup({stations:zoneStations,road:()=>({code:'NoRoute'})});await f.selectStart();await f.selectDestination();
+ assert.equal(f.draws.filter(Boolean).length,0);assert.match(f.el('tripStatus').textContent,/자동차 경로를 찾지 못했습니다/);
+});
+test('results show the map-data credit and one clearly best stop; the note says how picks were made',async()=>{
+ const html=fs.readFileSync('output/map.html','utf8'),css=fs.readFileSync('assets/fuel-ui/web.css','utf8');
+ assert.match(html,/class="trip-note trip-attribution">[^\n]*© OpenStreetMap/);
+ assert.match(css,/\.has-results \.trip-disclosure\{display:block\}/);
+ const f=setup({stations:zoneStations,down:()=>true});await f.selectStart();await f.selectDestination();
+ const cards=f.el('tripResults').children.filter(c=>c.className==='trip-result');
+ assert.equal(cards.filter(c=>c.children.some(x=>x.className==='trip-best')).length,1);
+ assert.match(f.el('tripResults').children.at(-1).textContent,/곳 비교.*실시간 교통과 주유시간은 빠져/);
 });

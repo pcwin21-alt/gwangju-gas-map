@@ -11,7 +11,7 @@
     if (![start, station, destination].every(validPoint)) throw new Error('경로 좌표가 올바르지 않습니다.');
     return new URLSearchParams({slat: start.lat, slng: start.lng, sname: start.name || '출발지',
       dlat: destination.lat, dlng: destination.lng, dname: destination.name || '목적지',
-      v1lat: station.lat, v1lng: station.lng, v1name: station.name, appname}).toString();
+      v1lat: station.lat, v1lng: station.lng, v1name: station.name, appname}).toString().replaceAll('+', '%20');
   }
   function naverUrl(start, station, destination, android, appname) {
     const query = navigationParams(start, station, destination, appname);
@@ -81,7 +81,35 @@
   function matchesRecommendation(row, mode, limit) {
     return Number.isFinite(limit)&&limit>0&&(mode==='distance'?Number.isFinite(row.routeKm)&&row.routeKm<=limit:Number.isFinite(row.addedSeconds)&&row.addedSeconds<limit*60);
   }
-  const api = {validPoint, distance, distanceToRoute, roadRoute, matchesRecommendation, navigationParams, naverUrl, kakaoUrl, shortlist, rankMatrix};
+  // 출발지·목적지 근처: 경로 길이의 20%, 최대 3km. 둘 다 해당하면 더 가까운 쪽으로 나눈다.
+  function routeZone(station, start, end, routeMeters) {
+    const radius=Math.min(3,(Number.isFinite(routeMeters)&&routeMeters>0?routeMeters/1000:distance(start,end))*.2);
+    const fromStart=distance(start,station),toEnd=distance(station,end);
+    if(Math.min(fromStart,toEnd)>radius)return 'way';
+    return fromStart<=toEnd?'start':'end';
+  }
+  const zoneOrder=['start','way','end'];
+  function groupByZone(rows) {
+    return zoneOrder.flatMap(zone=>rows.filter(row=>row.zone===zone));
+  }
+  // 구분마다 상위 2곳은 지도에 표시한다.
+  function pinnedIds(rows, perZone=2) {
+    return zoneOrder.flatMap(zone=>rows.filter(row=>row.zone===zone).slice(0,perZone).map(row=>row.station.id));
+  }
+  function straightRoute(start, end) {
+    return {coordinates:[[start.lng,start.lat],[end.lng,end.lat]],seconds:null,meters:distance(start,end)*1000,straight:true};
+  }
+  // 도로 계산이 안 될 때의 예비 비교. 시간은 추정하지 않고 직선으로 더 가는 거리만 쓴다.
+  function rankStraight(candidates, start, end, coordinates) {
+    const direct=distance(start,end);
+    return candidates.map(station=>({station,straight:true,routeKm:distanceToRoute(station,coordinates),
+      addedMeters:Math.max(0,distance(start,station)+distance(station,end)-direct)*1000}))
+      .sort((a,b)=>a.addedMeters-b.addedMeters);
+  }
+  function matchesStraight(row, mode, limit) {
+    return Number.isFinite(limit)&&limit>0&&(mode==='distance'?row.routeKm<=limit:row.addedMeters<limit*500);
+  }
+  const api = {routeZone, groupByZone, pinnedIds, straightRoute, rankStraight, matchesStraight, validPoint, distance, distanceToRoute, roadRoute, matchesRecommendation, navigationParams, naverUrl, kakaoUrl, shortlist, rankMatrix};
   if (typeof module !== 'undefined') module.exports = api;
   root.GasRouteCore = api;
 })(typeof window === 'undefined' ? globalThis : window);

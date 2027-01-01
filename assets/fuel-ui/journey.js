@@ -157,12 +157,19 @@
   });
   by('journeyMap').addEventListener('click',()=>{panel.hidden=true;by('journeyRestore').hidden=false;by('journeyRestore').textContent=routeIsFixture?'모의 경로 · 다시 보기':'경로 다시 보기';requestAnimationFrame(fitRoute);});
   by('journeyNavigate').addEventListener('click',()=>{by('journeyApps').hidden=!by('journeyApps').hidden;if(destination)say('지도앱은 주유소까지만 안내해요. 최종 목적지: '+destination.name);});
+  function openNaver(selected){
+    const web=getNaverMapWebUrl(selected);
+    if(!isMobileDevice()){window.open(web,'_blank','noopener');return;}
+    const android=/Android/i.test(navigator.userAgent);
+    openExternalUrl(core.naverPlaceUrl(selected,location.origin,android?web:''),android?null:web);
+  }
   for(const button of panel.querySelectorAll('[data-journey-app]'))button.addEventListener('click',async()=>{
     if(!local&&!config.externalNavigationEnabled)return say('이 환경에서는 지도앱 연결을 사용할 수 없어요. 주소를 복사해 주세요.');
     const app=button.dataset.journeyApp;
-    const url=app==='naver'&&!window.GasJourneyBridge?.openURL?getNaverMapWebUrl(station):core.links(station,location.origin)[app];button.disabled=true;
+    const url=core.links(station,location.origin)[app];button.disabled=true;
     try{
       if(window.GasJourneyBridge?.openURL)await window.GasJourneyBridge.openURL(url);
+      else if(app==='naver')openNaver(station);
       else if(config.externalNavigationEnabled||local){const opened=window.open(url,'_blank','noopener');void opened;}
       else throw new Error();
       say('지도앱 연결을 요청했어요. 열리지 않으면 다른 지도앱을 선택하거나 주소를 복사해 주세요.');

@@ -9,6 +9,7 @@ test('UI text and fuel amounts translate without altering numbers', () => {
   assert.equal(translate('지역화폐'), 'Local currency');
   assert.equal(translate('  1,636.2원/L  '), '  KRW 1,636.2/L  ');
   assert.equal(translate('71곳'), '71 stations');
+  assert.equal(translate('1,101곳'), '1,101 stations');
   assert.equal(translate('추가 이동 약 8분 · 3.5km'), 'Approx. detour: 8 min · 3.5km');
 });
 test('verification and route messages retain source dates and names', () => {

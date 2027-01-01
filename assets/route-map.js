@@ -29,13 +29,13 @@
       ...[state.start,state.end,...state.stations].map((p,i)=>({type:'Feature',geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{kind:i<2?'endpoint':'candidate',label:i===0?'출발':i===1?'도착':String(i-1),id:p.id||'',name:p.name}}))
     ]};
   }
-  function show(route,start,end,stations=[]) {
-    clear();state={route,start,end,stations};
+  function show(route,start,end,stations=[],pinned=null) {
+    clear();state={route,start,end,stations,pinned:new Set(pinned||stations.slice(0,visibleLimit).map(p=>p.id))};
     if(window.kakao?.maps) {
       const path=route.coordinates.map(c=>new kakao.maps.LatLng(c[1],c[0]));
       overlays.push(new kakao.maps.Polyline({map,path,strokeWeight:10,strokeColor:'#ffffff',strokeOpacity:.95,zIndex:4}),
-        new kakao.maps.Polyline({map,path,strokeWeight:6,strokeColor:'#2864dc',strokeOpacity:1,zIndex:5}));
-      [start,end,...stations.slice(0,visibleLimit)].forEach((p,i)=>overlays.push(makePin(p,i)));
+        new kakao.maps.Polyline({map,path,strokeWeight:6,strokeColor:'#2864dc',strokeOpacity:1,strokeStyle:route.straight?'shortdash':'solid',zIndex:5}));
+      [start,end,...stations].forEach((p,i)=>{if(i<2||state.pinned.has(p.id))overlays.push(makePin(p,i));});
     }
     notify();fit();
   }
@@ -48,7 +48,7 @@
     if(!state)return;
     const station=state.stations.find(p=>p.id===id);if(!station)return;
     if(focusedPin)focusedPin.setMap(null);
-    if(state.stations.indexOf(station)>=visibleLimit){focusedPin=makePin(station,state.stations.indexOf(station)+2);overlays.push(focusedPin);}
+    if(!state.pinned.has(id)){focusedPin=makePin(station,state.stations.indexOf(station)+2);overlays.push(focusedPin);}
     map.setCenter(new kakao.maps.LatLng(station.lat,station.lng));map.setLevel(4);
     const row=allMarkers.find(r=>r.station.id===id);if(row)showStationOverlay(row.overlay);
   }

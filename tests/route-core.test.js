@@ -47,3 +47,11 @@ test('route geometry, duration and road snap must be valid before showing a driv
  response.waypoints[1].distance=501;assert.throws(()=>core.roadRoute(response),/자동차 도로/);
  response.waypoints[1].distance=4;response.routes[0].geometry.coordinates[1][0]=null;assert.throws(()=>core.roadRoute(response));
 });
+
+test('stations are split into near start, on the way and near destination',()=>{
+ const s={lat:35,lng:126},e={lat:35,lng:127},zone=(lng,m=91000)=>core.routeZone({lat:35,lng},s,e,m);
+ assert.equal(zone(126.02),'start');assert.equal(zone(126.5),'way');assert.equal(zone(126.98),'end');
+ // 짧은 길에서는 반경도 줄어 가운데가 '가는 길'로 남는다.
+ const near={lat:35,lng:126.03};
+ assert.equal(core.routeZone({lat:35,lng:126.015},s,near,3000),'way');assert.equal(core.routeZone({lat:35,lng:126.002},s,near,3000),'start');
+});
