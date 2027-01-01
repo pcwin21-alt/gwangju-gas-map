@@ -46,7 +46,7 @@ test('destination search and selection never request GPS; button advances and ed
   const {el,gps,selectDestination}=setup();
   await selectDestination();
   assert.equal(gps.length,0);
-  assert.equal(el('tripRecommend').textContent,'경유 주유소 찾기');
+  assert.equal(el('tripRecommend').textContent,'가는 길 주유소 찾기');
   el('tripDestination').value='다른 장소';await el('tripDestination').emit('input');
   assert.equal(el('tripRecommend').textContent,'목적지 검색');
 });
@@ -73,7 +73,7 @@ test('location denial reveals manual start entry without losing the selected des
   assert.equal(gps.length,1);gps[0].reject(new Error('위치 권한을 허용하거나 출발지를 직접 검색하세요.'));
   await pending;
   assert.equal(el('tripSettings').open,true);assert.equal(el('tripRecommend').disabled,false);
-  assert.equal(el('tripRecommend').textContent,'경유 주유소 찾기');
+  assert.equal(el('tripRecommend').textContent,'가는 길 주유소 찾기');
 });
 test('editing destination while GPS is pending cancels the old request',async()=>{
   const {el,gps,selectDestination}=setup();await selectDestination();
@@ -92,7 +92,8 @@ test('selected endpoints automatically draw the road and list only stations stri
  assert.equal(f.gps.length,0);assert.equal(f.roads.length,2);assert.ok(f.roads[0].includes('/route/'));
  assert.equal(f.draws.filter(Boolean).at(-1)[3][0].id,'one');
  assert.deepEqual(f.el('tripResults').children.map(c=>c.className),['trip-zone','trip-result','trip-note trip-basis']);assert.equal(f.el('tripResults').children[0].textContent,'가는 길 1곳');assert.match(f.el('tripStatus').textContent,/추천 1곳 · 가장 적게 돌아가는 곳은 1번 경로 주유소/);
- assert.match(f.el('tripRouteSummary').textContent,/광주송정역.*목포역.*5.0km/);
+ assert.match(f.el('tripRouteSummary').textContent,/광주송정역.*목포역[^]*5.0km/);
+ const detour=f.el('tripResults').children[1].children.find(c=>c.className==='trip-travel').textContent;assert.match(detour,/^(약 \d+분 더 걸려요 · [\d.]+km 추가|거의 돌아가지 않아요)$/);
  await f.el('tripClear').emit('click');assert.equal(f.draws.at(-1),null);assert.equal(f.el('tripResults').children.length,0);
 });
 
@@ -122,9 +123,9 @@ test('repeated compare submissions while waiting for a start make only one locat
 test('a station chosen before the destination is remembered through manual endpoint selection',async()=>{
  const f=setup(),station={id:'chosen',name:'선택한 주유소',address:'주소',lat:35,lng:126.6,payment_types:['onnuri'],route_eligible:true};
  await f.chooseStation(station);assert.equal(f.gps.length,0);assert.match(f.el('tripStatus').textContent,/선택한 주유소/);
- await f.selectDestination();assert.equal(f.el('tripRecommend').textContent,'이 주유소로 경유 연결');
+ await f.selectDestination();assert.equal(f.el('tripRecommend').textContent,'이 주유소에 들렀다 가기');
  await f.selectStart();assert.equal(f.roads.length,0);assert.equal(f.el('tripResults').children.length,1);assert.match(f.el('tripStatus').textContent,/선택한 주유소/);
- await f.el('tripClear').emit('click');assert.equal(f.el('tripRecommend').textContent,'경유 주유소 찾기');
+ await f.el('tripClear').emit('click');assert.equal(f.el('tripRecommend').textContent,'가는 길 주유소 찾기');
 });
 
 const zoneStations=[['way','가는 길 주유소',34.97,126.59],['end','목적지 주유소',34.795,126.39],['start','출발 주유소',35.135,126.787]]
@@ -159,4 +160,11 @@ test('results show the map-data credit and one clearly best stop; the note says 
  const cards=f.el('tripResults').children.filter(c=>c.className==='trip-result');
  assert.equal(cards.filter(c=>c.children.some(x=>x.className==='trip-best')).length,1);
  assert.match(f.el('tripResults').children.at(-1).textContent,/곳 비교.*실시간 교통과 주유시간은 빠져/);
+});
+test('경유 is only ever the fuel name; route stops use 가는 길 and 들렀다 가기',()=>{
+ const sources=['assets/route-planner.js','assets/route-window.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
+ assert.doesNotMatch(sources.replaceAll('휘발유·경유',''),/경유/);
+ const html=fs.readFileSync('output/map.html','utf8'),panel=html.slice(html.indexOf('id="tripLauncher"'),html.indexOf('<div id="map">'));
+ assert.doesNotMatch(panel.replaceAll('휘발유·경유',''),/경유/);
+ assert.doesNotMatch(html,/네이버지도|지도앱/);
 });

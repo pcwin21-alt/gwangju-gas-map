@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {translate} = require('../assets/i18n.js');
 test('the route launcher says Stops while the fuel selector still says Diesel',()=>{
   assert.equal(translate('경유'),'Diesel');
-  assert.equal(translate('경유','route-stop'),'Stops');
+  assert.equal(translate('가는 길 주유소 찾기'),'Find a station on your route');
 });
 test('UI text and fuel amounts translate without altering numbers', () => {
   assert.equal(translate('지역화폐'), 'Local currency');
