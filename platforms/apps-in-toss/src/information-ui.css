@@ -11,9 +11,35 @@
 .toss-station-payment {padding:10px;border-radius:12px;background:var(--selected);color:var(--selected-ink);font-weight:600;}
 .toss-station-note {color:var(--muted);}
 .toss-station-prices {padding:12px;background:var(--surface);border:1px solid var(--soft-line);border-radius:12px;}
-.toss-address-copy {display:block;width:100%;min-height:48px;margin-top:16px;border:1px solid var(--fuel-action);border-radius:12px;background:var(--fuel-action);color:var(--fuel-on-action);font:inherit;font-weight:700;cursor:pointer;}
-.toss-address-copy:focus-visible {outline:3px solid var(--fuel-focus);outline-offset:3px;}
+.toss-station-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:16px;
+}
+#fuelDesignApp .toss-station-actions :is(button,a) {
+  min-height:48px;
+  padding:8px;
+  border:1px solid var(--fuel-control-line);
+  border-radius:12px;
+  background:var(--fuel-panel);
+  color:var(--fuel-primary);
+  font:inherit;
+  font-weight:700;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+#fuelDesignApp .toss-station-actions .toss-web-directions,
+#fuelDesignApp .toss-station-actions:not(.has-web-directions) button:first-child {
+  border-color:var(--fuel-action);
+  background:var(--fuel-action);
+  color:var(--fuel-on-action);
+}
+.toss-station-actions :is(a:only-of-type,button:only-of-type) {grid-column:1/-1;}
+.toss-station-actions a {display:grid;place-items:center;box-sizing:border-box;text-align:center;text-decoration:none;}
+.toss-station-actions :is(button,a):focus-visible {outline:3px solid var(--fuel-focus);outline-offset:3px;}
 .toss-copy-status {margin:8px 0 0;font-size:14px;color:var(--muted);}
 .toss-copy-status:empty {display:none;}
-.toss-station-dialog p,.info-overlay .info-address {user-select:text;}
+.toss-station-dialog :is(p,h2),#stationDetails .info-overlay :is(.address,.name) {-webkit-user-select:text;user-select:text;}
 #fuelDesignApp #noResult {position:static;grid-column:1/-1;padding:4px 0 0;margin:0;border:0;border-radius:0;box-shadow:none;background:none;text-align:left;color:var(--muted);pointer-events:none;}

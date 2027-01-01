@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="navy" x2="100%" y2="100%">
+      <stop stop-color="#101A30"/>
+      <stop offset="1" stop-color="#2A4072"/>
+    </linearGradient>
+    <linearGradient id="pin" x2="0%" y2="100%">
+      <stop stop-color="#F78037"/>
+      <stop offset="1" stop-color="#C64C0D"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#navy)"/>
+  <path d="M29 8C18 8 9 17 9 28c0 12 20 29 20 29s20-17 20-29c0-11-9-20-20-20Z" fill="url(#pin)"/>
+  <path d="M33 26h2a2 2 0 0 1 2 2v4a2 2 0 0 0 4 0v-8l-4-4" fill="none" stroke="#FFF5E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#FFF5E8" fill-rule="evenodd" d="M20 19a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v18h-14Zm3 2v6h8v-6Z"/>
+  <path d="M19 37h16" stroke="#FFF5E8" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="47" cy="45" r="11" fill="#172441" stroke="#FFF5E8" stroke-width="1.75"/>
+  <path d="m43 49 8-8" stroke="#FFF5E8" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#FFF5E8">
+    <circle cx="43.5" cy="41.8" r="1.55"/>
+    <circle cx="50.5" cy="48.2" r="1.55"/>
+  </g>
+</svg>

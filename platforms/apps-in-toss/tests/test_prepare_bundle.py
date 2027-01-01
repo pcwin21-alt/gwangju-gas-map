@@ -53,7 +53,7 @@ class PlatformBuild(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             here = Path(temporary)
             (here / 'src').mkdir()
-            for path in (builder.HERE / 'src').glob('information-ui.*'):
+            for path in (builder.HERE / 'src').glob('information-*'):
                 (here / 'src' / path.name).write_bytes(path.read_bytes())
             dist = here / 'dist'
             (dist / 'assets').mkdir(parents=True)

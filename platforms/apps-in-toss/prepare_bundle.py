@@ -60,10 +60,14 @@ def prepare(html):
       #nearbyBtn,.tools-contact,#fuelJourney,#journeyRestore {display:none!important}
     </style>'''
     html = html.replace('</head>', style + '\n<link rel="stylesheet" href="assets/information-ui.css">\n</head>')
-    html = html.replace('<script src="assets/nationwide-ui.js"></script>', '<script src="assets/information-ui.js"></script>\n<script src="assets/nationwide-ui.js"></script>')
+    html = html.replace('<script src="assets/nationwide-ui.js"></script>', '<script src="assets/information-ui.js"></script>\n<script src="assets/nationwide-ui.js"></script>\n<script src="assets/information-prices.js"></script>')
     html = html.replace('</body>', '<script type="module" src="assets/toss-adapter.js"></script>\n</body>')
     # Help must describe only actions included in this candidate.
     html = re.sub(r'<div class="help-item">[\s\S]*?</div>', lambda m: '' if any(term in m[0] for term in ['경유 주유소 찾기', '<b>길찾기</b>', '<b>주변 내보내기</b>']) else m[0], html)
+    help_title = '<div class="help-section-title">주요 기능</div>'
+    html = html.replace(help_title, help_title + '\n'
+        '        <div class="help-item"><b>카카오맵 길찾기</b>로 도착지를 바로 넣고, <b>네이버지도에서 보기</b>로 위치를 열 수 있어요. '
+        '<b>지도에서 보기</b>로 위치를 확인하거나 <b>주소 복사</b>로 원하는 지도에서 검색할 수 있어요.</div>')
     html = re.sub(r'<div class="help-section">\s*<div class="help-section-title">누락·오류 제보</div>[\s\S]*?(?=<div class="help-section">)', '', html, count=1)
     html = html.replace('가격 순위·언어·사용법·제보 등 보조 기능', '가격 순위·언어·사용법 등 보조 기능')
     html = html.replace('가격 순위·언어·사용법 등 보조 기능', '가격 순위·사용법 등 보조 기능')
@@ -112,7 +116,7 @@ def copy_assets(html, dist):
         target.parent.mkdir(parents=True, exist_ok=True)
         if relative == 'assets/toss-adapter.js':
             continue  # Vite builds this after the static copy.
-        source = HERE / 'src' / target.name if target.name.startswith('information-ui.') else ROOT / relative
+        source = HERE / 'src' / target.name if target.name.startswith('information-') else ROOT / relative
         if relative == 'assets/nationwide-ui.js':
             target.write_text(prepare_results(source.read_text(encoding='utf-8')), encoding='utf-8')
         elif relative == 'assets/onnuri-policy-data.js':
@@ -156,15 +160,15 @@ def main():
     dist.mkdir(exist_ok=True)
     references = copy_assets(html, dist)
     # Shared filenames can otherwise keep an older script after a new deployment.
-    inputs = [ROOT / 'output/map.html', ROOT / 'favicon.svg', ROOT / 'assets/onnuri-policy.json', ROOT / 'scripts/build_policy_data.py', HERE / 'prepare_bundle.py',
+    inputs = [ROOT / 'output/map.html', HERE / 'favicon.svg', ROOT / 'assets/onnuri-policy.json', ROOT / 'scripts/build_policy_data.py', HERE / 'prepare_bundle.py',
               HERE / 'package.json', HERE / 'package-lock.json', HERE / 'apps-in-toss.config.ts', HERE / 'vite.config.js']
     inputs += sorted((HERE / 'src').glob('*'))
     inputs += [ROOT / relative for relative in references
-               if not Path(relative).name.startswith('information-ui.') and relative != 'assets/toss-adapter.js']
+               if not Path(relative).name.startswith('information-') and relative != 'assets/toss-adapter.js']
     hashes = {path.relative_to(ROOT).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}
     version = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode('utf-8')).hexdigest()[:12]
     html = re.sub(r'((?:src|href)="assets/[^"?#]+)(")', rf'\1?v={version}\2', html)
-    shutil.copyfile(ROOT / 'favicon.svg', dist / 'favicon.svg')
+    shutil.copyfile(HERE / 'favicon.svg', dist / 'favicon.svg')
     (dist / 'index.html').write_text(html, encoding='utf-8')
     for key in ['STATIONS', 'PRICES', 'PRICE_INFO', 'MERCHANT_STATUS', 'NATIONAL_PENDING']:
         pattern = rf'^(?:const|let) {key} = (.+);$'
